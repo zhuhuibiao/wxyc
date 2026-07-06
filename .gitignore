@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# WeChat DevTools
+project.private.config.json
+.cloudbase/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output (if any)
+.miniprogram/
