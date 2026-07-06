@@ -1,0 +1,6 @@
+<view class="error-container">
+  <view class="error-icon" wx:if="{{empty}}">{{emptyIcon}}</view>
+  <view class="error-icon" wx:else>⚠️</view>
+  <text class="error-text">{{empty ? emptyText : message}}</text>
+  <button class="error-retry-btn" wx:if="{{showRetry}}" bindtap="onRetry">{{retryText}}</button>
+</view>

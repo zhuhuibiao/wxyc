@@ -1,0 +1,95 @@
+<view class="page">
+
+  <!-- 步骤指示器 -->
+  <view class="step-indicator">
+    <view class="step-dot {{step === 1 ? 'active' : ''}} {{step > 1 ? 'done' : ''}}"></view>
+    <view class="step-line {{step > 1 ? 'done' : ''}}"></view>
+    <view class="step-dot {{step === 2 ? 'active' : ''}} {{step > 2 ? 'done' : ''}}"></view>
+  </view>
+
+  <!-- ====== 第一步: 核心信息 ====== -->
+  <view class="form-section" wx:if="{{step === 1}}">
+    <view class="form-label">📌 基本信息</view>
+    <input class="form-input" placeholder="姓名 / 昵称（选填）" value="{{name}}" bindinput="onNameInput" />
+
+    <view class="gender-toggle">
+      <view class="gender-option {{gender === 'male' ? 'selected' : ''}}" data-gender="male" bindtap="onGenderSelect">
+        ♂ 男
+      </view>
+      <view class="gender-option {{gender === 'female' ? 'selected' : ''}}" data-gender="female" bindtap="onGenderSelect">
+        ♀ 女
+      </view>
+    </view>
+
+    <view class="form-label" style="margin-top:24rpx;">📅 出生日期</view>
+    <view class="calendar-toggle">
+      <view class="cal-option {{birthType === 'solar' ? 'selected' : ''}}" data-type="solar" bindtap="onCalendarToggle">
+        公历
+      </view>
+      <view class="cal-option {{birthType === 'lunar' ? 'selected' : ''}}" data-type="lunar" bindtap="onCalendarToggle">
+        农历
+      </view>
+    </view>
+    <view class="calendar-hint">
+      {{birthType === 'solar' ? '📌 公历 = 身份证上的日期，下方选择器直接选' : '📌 农历 = 过年/春节用的农历日期，下方选择器按农历数字选'}}
+    </view>
+    <view class="calendar-hint lunar-ref" wx:if="{{birthType === 'solar' && birthDate}}">
+      🌙 对应农历：{{lunarRef}}
+    </view>
+    <view class="calendar-hint solar-ref" wx:if="{{birthType === 'lunar' && birthDate}}">
+      ☀️ 对应公历：{{solarRef}}
+    </view>
+
+    <!-- 三列日期选择器（匹配原型） -->
+    <view class="date-pickers">
+      <picker mode="date" value="{{birthDate}}" fields="day" bindchange="onDateChange">
+        <view class="picker-trigger">
+          <view class="picker-group">
+            <view class="picker-label">年</view>
+            <view class="picker-value">{{yearDisplay}}</view>
+          </view>
+          <view class="picker-group">
+            <view class="picker-label">月</view>
+            <view class="picker-value">{{monthDisplay}}</view>
+          </view>
+          <view class="picker-group">
+            <view class="picker-label">日</view>
+            <view class="picker-value">{{dayDisplay}}</view>
+          </view>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-label" style="margin-top:24rpx;">⏰ 出生时间</view>
+    <view class="time-picker-row">
+      <picker class="time-picker" mode="time" value="{{birthTime}}" bindchange="onTimeChange">
+        <view class="picker-value">{{birthTime || '选择时间'}}</view>
+      </picker>
+      <view class="shichen-badge">{{shichen}}</view>
+    </view>
+    <view class="unknown-btn" bindtap="onSkipTime">
+      ⚠️ 不确定具体时间？点此跳过（默认子时）
+    </view>
+
+    <button class="submit-btn" bindtap="goToStep2">下一步 →</button>
+  </view>
+
+  <!-- ====== 第二步: 出生地点 ====== -->
+  <view class="form-section" wx:if="{{step === 2}}">
+    <view class="form-label">📍 出生地点</view>
+    <picker class="location-picker" mode="region" value="{{location}}" bindchange="onLocationChange">
+      <view class="location-display">
+        <text wx:if="{{location.province}}">{{location.province}} · {{location.city}} · {{location.district}}</text>
+        <text wx:else class="location-placeholder">选择省市地区</text>
+      </view>
+    </picker>
+    <view class="location-hint">💡 用于校正真太阳时，不选则默认北京时间（东八区）</view>
+
+    <view class="btn-row">
+      <button class="submit-btn btn-secondary" bindtap="goToStep1">← 返回</button>
+      <button class="submit-btn" bindtap="onSubmit">🎯 开始解读</button>
+    </view>
+  </view>
+
+  <view class="disclaimer">仅供娱乐参考，切勿轻信，珍视现实生活</view>
+</view>

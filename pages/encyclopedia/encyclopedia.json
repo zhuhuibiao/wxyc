@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "百科",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nayin-cycle": "../../components/nayin-cycle/nayin-cycle",
+    "tg-dz-map": "../../components/tg-dz-map/tg-dz-map",
+    "shishen-cycle": "../../components/shishen-cycle/shishen-cycle",
+    "wuxing-cycle": "../../components/wuxing-cycle/wuxing-cycle",
+    "dayun-timeline": "../../components/dayun-timeline/dayun-timeline",
+    "canggan-reveal": "../../components/canggan-reveal/canggan-reveal"
+  }
+}

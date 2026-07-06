@@ -1,0 +1,120 @@
+<view class="page">
+
+  <!-- 无档案提示 -->
+  <view class="empty-state" wx:if="{{!hasProfile && !loading}}">
+    <text class="empty-icon">🌟</text>
+    <text class="empty-text">请先在"排盘"中录入生辰信息</text>
+    <button class="cta-btn" bindtap="goToInput">去录入信息</button>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text class="loading-text">运势加载中...</text>
+  </view>
+
+  <!-- 运势报告 -->
+  <block wx:if="{{hasProfile && !loading}}">
+
+    <!-- ====== 用户信息头（可折叠） ====== -->
+    <view class="user-info-header">
+      <view class="user-header-top" bindtap="toggleDetails">
+        <view class="header-icon">
+          <text class="constellation-symbol">{{constellationSymbol}}</text>
+        </view>
+        <view class="header-main">
+          <text class="constellation-name">{{constellationName}}{{periodLabel}}</text>
+          <view class="user-meta">
+            <text class="meta-item">{{userInfo.name}}</text>
+            <text class="meta-divider">·</text>
+            <text class="meta-item">{{userInfo.animal}}年</text>
+          </view>
+        </view>
+        <view class="toggle-area">
+          <text class="toggle-icon {{showDetails ? 'expanded' : ''}}">▼</text>
+        </view>
+      </view>
+      <view class="birth-details-wrapper {{showDetails ? 'show' : ''}}">
+        <view class="birth-details">
+          <view class="detail-row">
+            <text class="detail-label">出生日期</text>
+            <text class="detail-value">{{userInfo.birthDateSolar}}</text>
+          </view>
+          <view class="detail-row" wx:if="{{userInfo.birthDateLunar}}">
+            <text class="detail-label">农历</text>
+            <text class="detail-value">{{userInfo.birthDateLunar}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">出生时间</text>
+            <text class="detail-value">{{userInfo.birthTime}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">出 生 地</text>
+            <text class="detail-value">{{userInfo.birthPlace}}</text>
+          </view>
+          <view class="timezone-row">
+            <text class="detail-label">时区</text>
+            <text class="detail-value">东八区 (UTC+8)</text>
+          </view>
+          <view class="timezone-note">
+            <text class="note-text">* 默认北京时间，精确排盘需经纬度校正</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== Tab 栏 ====== -->
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+        wx:for="{{tabs}}" wx:key="key"
+        data-period="{{item.key}}" bindtap="switchTab">
+        <text class="tab-label">{{item.label}}</text>
+        <view class="tab-indicator" wx:if="{{activeTab === item.key}}"></view>
+      </view>
+    </view>
+
+    <!-- ====== 总体运势 ====== -->
+    <view class="overall-card">
+      <view class="overall-mood">{{mood}}</view>
+      <view class="overall-stars">{{luckStars}}</view>
+      <text class="overall-tip">{{overallTip}}</text>
+      <view class="lucky-row">
+        <text class="lucky-item">🎨 幸运色：{{luckyColor}}</text>
+        <text class="lucky-item">🔢 幸运数：{{luckyNumber}}</text>
+      </view>
+    </view>
+
+    <!-- ====== 六大维度 ====== -->
+    <view class="dimension-card" wx:for="{{dimensions}}" wx:for-item="dim" wx:key="key">
+      <view class="dim-header">
+        <view class="dim-left">
+          <text class="dim-icon">{{dim.icon}}</text>
+          <text class="dim-title">{{dim.title}}</text>
+        </view>
+        <view class="dim-right">
+          <text class="dim-percentage">{{dim.percentage}}%</text>
+          <text class="dim-score" style="color: {{dim.scoreColor}}">{{dim.scoreLabel}}</text>
+        </view>
+      </view>
+      <!-- 百分比进度条 -->
+      <view class="dim-progress-bar">
+        <view class="dim-progress-fill"
+              style="width: {{dim.percentage}}%; background: {{dim.scoreColor}}"></view>
+      </view>
+      <text class="dim-text">{{dim.text}}</text>
+      <view class="dim-advice">
+        <text class="advice-icon">💡</text>
+        <text class="advice-text">{{dim.advice}}</text>
+      </view>
+    </view>
+
+    <!-- ====== 分享 ====== -->
+    <view class="share-section">
+      <button class="share-btn" open-type="share">
+        🌟 分享运势
+      </button>
+    </view>
+
+  </block>
+
+  <view class="disclaimer">仅供娱乐参考，切勿轻信，珍视现实生活</view>
+</view>

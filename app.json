@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/input/input",
+    "pages/result/result",
+    "pages/match/match",
+    "pages/match-detail/match-detail",
+    "pages/profile/profile",
+    "pages/almanac/almanac",
+    "pages/reading/reading",
+    "pages/daily-fortune/daily-fortune",
+    "pages/encyclopedia/encyclopedia"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f5f0e8",
+    "navigationBarTitleText": "星纪运程",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f0e8",
+    "backgroundTextStyle": "dark"
+  },
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "tabBar": {
+    "custom": true,
+    "color": "#b5a892",
+    "selectedColor": "#a0783c",
+    "backgroundColor": "#fffdf7",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/input/input",
+        "text": "排盘"
+      },
+      {
+        "pagePath": "pages/encyclopedia/encyclopedia",
+        "text": "百科"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "requiredBackgroundModes": [],
+  "sitemapLocation": "sitemap.json"
+}

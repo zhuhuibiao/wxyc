@@ -1,0 +1,108 @@
+<!-- 录入信息表单 -->
+<view class="page">
+
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="page-header-icon">🪷</view>
+    <text class="page-header-title">录入命盘信息</text>
+    <text class="page-header-subtitle">填入出生信息，为你排盘解读</text>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="form-group">
+    <view class="group-label">
+      <text class="group-label-icon">📋</text>
+      <text class="group-label-text">基本信息</text>
+    </view>
+    <input class="form-input" placeholder="姓名 / 昵称（选填）" value="{{name}}" bindinput="onNameInput" />
+    <view class="gender-toggle">
+      <view class="gender-option {{gender === 'male' ? 'selected' : ''}}" data-gender="male" bindtap="onGenderSelect">
+        <text class="gender-icon">♂</text>
+        <text>男</text>
+      </view>
+      <view class="gender-option {{gender === 'female' ? 'selected' : ''}}" data-gender="female" bindtap="onGenderSelect">
+        <text class="gender-icon">♀</text>
+        <text>女</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 出生日期 -->
+  <view class="form-group">
+    <view class="group-label">
+      <text class="group-label-icon">📅</text>
+      <text class="group-label-text">出生日期</text>
+    </view>
+    <view class="calendar-toggle">
+      <view class="cal-option {{birthType === 'solar' ? 'selected' : ''}}" data-type="solar" bindtap="onCalendarToggle">
+        公历
+      </view>
+      <view class="cal-option {{birthType === 'lunar' ? 'selected' : ''}}" data-type="lunar" bindtap="onCalendarToggle">
+        农历
+      </view>
+    </view>
+    <view class="calendar-hint">
+      {{birthType === 'solar' ? '身份证上的日期' : '过年用的农历日期'}}
+    </view>
+    <view class="calendar-ref lunar-ref" wx:if="{{birthType === 'solar' && birthDate}}">
+      🌙 {{lunarRef}}
+    </view>
+    <view class="calendar-ref solar-ref" wx:if="{{birthType === 'lunar' && birthDate}}">
+      ☀️ {{solarRef}}
+    </view>
+    <view class="date-picker-wrap">
+      <picker mode="date" value="{{birthDate}}" fields="day" bindchange="onDateChange">
+        <view class="picker-trigger">
+          <text class="picker-placeholder" wx:if="{{!birthDate}}">点击选择出生日期</text>
+          <view wx:else class="picker-display">
+            <text class="picker-value">{{yearDisplay}}</text>
+            <text class="picker-sep">/</text>
+            <text class="picker-value">{{monthDisplay}}</text>
+            <text class="picker-sep">/</text>
+            <text class="picker-value">{{dayDisplay}}</text>
+          </view>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 出生时间 + 地点 -->
+  <view class="form-group">
+    <view class="group-label">
+      <text class="group-label-icon">🕐</text>
+      <text class="group-label-text">出生时间 <text class="group-label-opt">选填</text></text>
+    </view>
+    <view class="time-row">
+      <picker mode="time" value="{{birthTime}}" start="00:00" end="23:59" bindchange="onTimeChange">
+        <view class="picker-trigger">
+          <text class="picker-placeholder" wx:if="{{!birthTime}}">选择时间</text>
+          <text wx:else class="picker-value">{{birthTime}}</text>
+        </view>
+      </picker>
+      <view class="skip-btn" bindtap="onSkipTime">跳过</view>
+    </view>
+    <view class="shichen-hint" wx:if="{{shichen && shichen !== '--'}}">
+      对应时辰：{{shichen}}
+    </view>
+
+    <view class="group-label" style="margin-top:24rpx;">
+      <text class="group-label-icon">📍</text>
+      <text class="group-label-text">出生地点 <text class="group-label-opt">选填</text></text>
+    </view>
+    <picker mode="region" value="{{location}}" bindchange="onLocationChange"
+      custom-item="{{['北京', '上海', '广州', '深圳', '成都', '杭州']}}">
+      <view class="picker-trigger">
+        <text class="picker-placeholder" wx:if="{{!location.province}}">选择省 / 市 / 区</text>
+        <text wx:else class="picker-value">{{location.province}} {{location.city}} {{location.district}}</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 提交按钮 -->
+  <button class="submit-btn" bindtap="onSubmit">
+    <text class="submit-btn-text">保存档案</text>
+    <text class="submit-btn-arrow">›</text>
+  </button>
+
+  <view class="disclaimer">仅供娱乐参考，切勿轻信，珍视现实生活</view>
+</view>

@@ -1,0 +1,44 @@
+.bazi-table {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 12px 0;
+}
+.bazi-pillar {
+  text-align: center;
+  background: var(--tag-bg);
+  border-radius: var(--radius-sm);
+  padding: 12px 6px;
+  border: 1px solid var(--border);
+}
+.pillar-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+.pillar-value {
+  font-family: var(--font-song);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 2px;
+}
+.bazi-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  border: 1px solid;
+}
+.tag-fire { background: var(--tag-fire-bg); border-color: var(--tag-fire-border); color: var(--tag-fire-text); }
+.tag-wood { background: var(--tag-wood-bg); border-color: var(--tag-wood-border); color: var(--tag-wood-text); }
+.tag-water { background: var(--tag-water-bg); border-color: var(--tag-water-border); color: var(--tag-water-text); }
+.tag-earth { background: var(--tag-earth-bg); border-color: var(--tag-earth-border); color: var(--tag-earth-text); }
+.tag-metal { background: var(--tag-metal-bg); border-color: var(--tag-metal-border); color: var(--tag-metal-text); }

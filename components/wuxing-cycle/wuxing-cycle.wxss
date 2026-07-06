@@ -1,0 +1,273 @@
+.wuxing-cycle {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20rpx 20rpx 16rpx;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.cycle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.cycle-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.cycle-legend {
+  display: flex;
+  gap: 16rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.legend-line {
+  width: 24rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+}
+
+.legend-sheng {
+  background: var(--wood);
+}
+
+.legend-ke {
+  background: var(--red);
+}
+
+.legend-text {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+/* ====== 五行元素列表 ====== */
+.element-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.element-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14rpx;
+  padding: 14rpx 16rpx;
+  border-left: 5rpx solid rgba(201, 169, 110, 0.3);
+  transition: all 0.2s ease;
+}
+
+.element-card:active {
+  background: rgba(255, 255, 255, 0.08);
+  transform: scale(0.98);
+}
+
+.element-card-hl {
+  background: rgba(201, 169, 110, 0.1);
+  border-left-color: #c9a96e;
+}
+
+.element-top {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.emoji {
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.element-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.highlight-badge {
+  font-size: 18rpx;
+  color: #c9a96e;
+  background: rgba(201, 169, 110, 0.15);
+  padding: 2rpx 8rpx;
+  border-radius: 6rpx;
+  margin-left: 6rpx;
+}
+
+/* 生克关系 */
+.element-rels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx 16rpx;
+}
+
+.rel-row {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  width: 50%;
+}
+
+.rel-tag {
+  font-size: 20rpx;
+  font-weight: 600;
+  padding: 2rpx 8rpx;
+  border-radius: 6rpx;
+  flex-shrink: 0;
+}
+
+.rel-gen {
+  background: rgba(39, 174, 96, 0.12);
+  color: #27ae60;
+}
+
+.rel-ke, .rel-ke2 {
+  background: rgba(231, 76, 60, 0.12);
+  color: #e74c3c;
+}
+
+.rel-sheng {
+  background: rgba(41, 128, 185, 0.12);
+  color: #2980b9;
+}
+
+.rel-text {
+  font-size: 22rpx;
+  color: var(--text);
+}
+
+/* ====== 生克总览 ====== */
+.overview {
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid var(--divider);
+}
+
+.overview-title {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.overview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6rpx 12rpx;
+}
+
+.overview-item {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 22rpx;
+}
+
+.ov-from {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ov-to {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ov-arrow {
+  color: var(--text-muted);
+  font-size: 20rpx;
+}
+
+.ov-arrow-ke {
+  color: var(--red);
+}
+
+.overview-sep {
+  width: 100%;
+  height: 1rpx;
+  background: var(--divider);
+  margin: 6rpx 0;
+}
+
+/* ====== 详情浮层 ====== */
+.cycle-detail {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card-bg);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 24rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+}
+
+.cycle-detail.show {
+  transform: translateY(0);
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 1rpx solid var(--divider);
+}
+
+.detail-emoji {
+  font-size: 40rpx;
+}
+
+.detail-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+  flex: 1;
+}
+
+.detail-close {
+  font-size: 28rpx;
+  color: var(--text-muted);
+  padding: 8rpx;
+}
+
+.detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 70rpx;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  color: var(--text);
+  flex: 1;
+}

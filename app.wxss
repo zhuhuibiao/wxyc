@@ -1,0 +1,50 @@
+/* 全局样式 - 星纪运程 */
+@import '/styles/tokens.wxss';
+@import '/styles/typography.wxss';
+
+page {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-hei);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+/* 页面入场动画 */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 全局免责声明 */
+.disclaimer {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-align: center;
+  padding: 32rpx 0 48rpx 0;
+  font-family: var(--font-song);
+  letter-spacing: 2rpx;
+}
+
+/* 全局页面容器 - 为自定义 tabBar 留出底部空间 */
+.page {
+  padding: 32rpx 24rpx 192rpx 24rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  animation: pageEnter 0.35s ease-out;
+}
+
+/* 按钮点击反馈 */
+button:active,
+.touch-feedback:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+  transition: all 0.1s ease;
+}
+
+/* 卡片悬停效果 */
+.card:active,
+.card-hover:active {
+  transform: translateY(-1rpx);
+  transition: transform 0.15s ease;
+}

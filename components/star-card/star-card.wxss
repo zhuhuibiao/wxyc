@@ -1,0 +1,97 @@
+.card {
+  background: var(--card-bg, #1a1a2e);
+  border-radius: var(--radius, 16rpx);
+  padding: 24rpx;
+  border: 1px solid var(--border, #2a2a4a);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+.icon {
+  font-size: 32rpx;
+}
+.card-title {
+  font-size: var(--text-lg, 32rpx);
+  font-weight: 600;
+  color: var(--text, #e8e0d0);
+}
+
+/* 行星列表 */
+.planet-list {
+  background: rgba(0,0,0,0.2);
+  border-radius: var(--radius-sm, 12rpx);
+  overflow: hidden;
+}
+.planet-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18rpx 20rpx;
+  border-bottom: 1rpx solid var(--border, #2a2a4a);
+}
+.planet-item:last-child {
+  border-bottom: none;
+}
+.planet-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.planet-icon {
+  font-size: 36rpx;
+  width: 48rpx;
+  text-align: center;
+}
+.planet-info {
+  display: flex;
+  flex-direction: column;
+}
+.planet-label {
+  font-size: var(--text-base, 28rpx);
+  font-weight: 600;
+  color: var(--text, #e8e0d0);
+}
+.planet-desc {
+  font-size: var(--text-xs, 22rpx);
+  color: var(--text-muted, #888);
+  margin-top: 2rpx;
+}
+.planet-right {
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+}
+.planet-symbol {
+  font-size: 32rpx;
+}
+.planet-name {
+  font-size: var(--text-sm, 26rpx);
+  font-weight: 600;
+  color: var(--text, #e8e0d0);
+}
+
+/* 解读文案 */
+.readings {
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+.reading-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+}
+.reading-icon {
+  font-size: 24rpx;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+.reading-text {
+  font-size: var(--text-xs, 22rpx);
+  color: var(--text-muted, #999);
+  line-height: 1.6;
+}

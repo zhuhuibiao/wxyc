@@ -1,0 +1,58 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn *)",
+      "Bash(npm *)",
+      "Bash(node *)",
+      "Bash(python *)",
+      "Bash(git *)",
+      "Bash(ssh *)",
+      "Bash(ssh-keygen *)",
+      "Bash(pip install *)",
+      "Bash(choco install *)",
+      "Bash(mkdir -p *)",
+      "Bash(cp -r *)",
+      "Bash(cp *)",
+      "Bash(chmod 600 *)",
+      "Bash(nohup *)",
+      "Bash(unzip *)",
+      "Bash(where *)",
+      "Bash(awk *)",
+      "Bash(findstr *)",
+      "Bash(xxd *)",
+      "Bash(tail *)",
+      "Bash(head *)",
+      "Bash(python3 -c \"import pymysql; print\\('pymysql ok'\\)\")",
+      "Skill(update-config)",
+      "Bash(mkdir -p /c/Users/hi/.claude/plugins/cache/ecc-local/everything-claude-code/1.10.0)",
+      "Bash(cp -r /c/Users/hi/Desktop/skill/ECC-1.10.0/* /c/Users/hi/.claude/plugins/cache/ecc-local/everything-claude-code/1.10.0/)",
+      "Bash(mkdir -p /c/Users/hi/.claude/rules)",
+      "Bash(cp -r /c/Users/hi/Desktop/skill/ECC-1.10.0/rules/common /c/Users/hi/.claude/rules/)",
+      "Bash(cp -r /c/Users/hi/Desktop/skill/ECC-1.10.0/rules/java /c/Users/hi/.claude/rules/)",
+      "Bash(cp -r /c/Users/hi/Desktop/skill/ECC-1.10.0/rules/typescript /c/Users/hi/.claude/rules/)",
+      "Bash(cp -r /c/Users/hi/Desktop/skill/ECC-1.10.0/rules/web /c/Users/hi/.claude/rules/)",
+      "Bash(mv \"/c/Users/hi/.claude/plugins/cache/ecc-local/everything-claude-code/1.10.0/skills/claude-api\" \"/c/Users/hi/.claude/plugins/cache/ecc-local/everything-claude-code/1.10.0/skills/claude-api.disabled\")",
+      "Bash(mv \"/c/Users/hi/.claude/plugins/cache/ecc-local/everything-claude-code/1.10.0/skills/security-review\" \"/c/Users/hi/.claude/plugins/cache/ecc-local/everything-claude-code/1.10.0/skills/security-review.disabled\")",
+      "Bash(mv \"/c/Users/hi/.claude/plugins/cache/ecc-local/everything-claude-code/1.10.0/skills/design-system\" \"/c/Users/hi/.claude/plugins/cache/ecc-local/everything-claude-code/1.10.0/skills/design-system.disabled\")",
+      "mcp__plugin_everything-claude-code_sequential-thinking__sequentialthinking",
+      "Bash(explorer *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(del /F /Q *)",
+      "Read(.env*)",
+      "Edit(.env*)",
+      "Bash(cat *.env*)",
+      "Bash(head *.env*)",
+      "Bash(tail *.env*)",
+      "Bash(less *.env*)",
+      "Bash(more *.env*)"
+    ],
+    "ask": [
+      "Bash(git push origin main)",
+      "Bash(git push origin master)"
+    ],
+    "defaultMode": "bypassPermissions"
+  },
+  "enabledPlugins": {}
+}

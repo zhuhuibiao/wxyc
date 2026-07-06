@@ -1,0 +1,130 @@
+<view class="page">
+
+  <!-- 日期头部 -->
+  <view class="almanac-header">
+    <view class="nav-btn" catchtap="onPrevMonth">◷</view>
+    <view class="date-center">
+      <view class="date-row">
+        <text class="date-main">{{currentMonth}}/{{currentDay}}</text>
+        <view class="date-meta-top">
+          <text class="date-year">{{currentYear}}</text>
+          <text class="week-tag">{{weekName}}</text>
+        </view>
+      </view>
+      <view class="date-lunar">{{currentLunar}}</view>
+      <view class="date-meta">
+        <text class="season-tag" wx:if="{{season}}" style="color:{{seasonColor}}">{{season}}</text>
+        <text class="solar-term" wx:if="{{solarTerm}}">{{solarTerm}}</text>
+        <text class="today-badge" wx:if="{{isToday}}">今天</text>
+      </view>
+    </view>
+    <view class="nav-btn" catchtap="onNextMonth">◹</view>
+  </view>
+
+  <!-- 周 Strip（支持左右滑动切换日期） -->
+  <view class="day-nav-row" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+    <view class="day-arrow" catchtap="onPrevDay">‹</view>
+    <view class="week-strip">
+      <view
+        class="week-item {{item.isCurrent ? 'active' : ''}} {{item.isToday ? 'today' : ''}}"
+        wx:for="{{weekDates}}"
+        wx:key="key"
+        data-year="{{item.year}}"
+        data-month="{{item.month}}"
+        data-date="{{item.date}}"
+        catchtap="onWeekTap"
+      >
+        <text class="week-day">{{item.weekday}}</text>
+        <text class="week-num">{{item.date}}</text>
+      </view>
+    </view>
+    <view class="day-arrow" catchtap="onNextDay">›</view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="action-bar">
+    <view class="action-btn {{isToday ? 'disabled' : ''}}" bindtap="onGoToday">
+      <text class="action-icon">{{isToday ? '✓' : '↻'}}</text>
+      <text class="action-label">{{isToday ? '已在今天' : '回到今天'}}</text>
+    </view>
+    <picker mode="date" value="{{pickerDate}}" fields="day" bindchange="onDatePickerChange">
+      <view class="action-btn">
+        <text class="action-icon">📅</text>
+        <text class="action-label">跳转日期</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 建除 + 日柱 + 冲煞 -->
+  <view class="card header-card">
+    <view class="header-card-left">
+      <view class="jianchu-circle">
+        <text class="badge-char">{{jianchu}}</text>
+      </view>
+      <view class="jianchu-info">
+        <text class="jianchu-label">{{jianchu}}日</text>
+        <text class="jianchu-desc">{{jianchuDesc}}</text>
+      </view>
+    </view>
+    <view class="header-card-right">
+      <view class="meta-row">
+        <text class="meta-label">日柱</text>
+        <text class="meta-value">{{dayGanZhi}}</text>
+      </view>
+      <view class="meta-row">
+        <text class="meta-label">冲煞</text>
+        <text class="meta-value conflict">{{conflict}}</text>
+      </view>
+      <view class="meta-row">
+        <text class="meta-label">生肖</text>
+        <text class="meta-value">{{animal}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 宜（可展开） -->
+  <view class="card simple-card" bindtap="toggleYi">
+    <view class="simple-card-header">
+      <text class="simple-card-icon">宜</text>
+      <text class="simple-card-text">{{yiSummary}}</text>
+      <text class="collapse-arrow {{showYi ? 'open' : ''}}">▼</text>
+    </view>
+    <view class="expand-list {{showYi ? 'open' : ''}}">
+      <view class="tag-group">
+        <view class="tag tag-yi" wx:for="{{yi}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 忌（可展开） -->
+  <view class="card simple-card" bindtap="toggleJi">
+    <view class="simple-card-header">
+      <text class="simple-card-icon ji">忌</text>
+      <text class="simple-card-text">{{jiSummary}}</text>
+      <text class="collapse-arrow {{showJi ? 'open' : ''}}">▼</text>
+    </view>
+    <view class="expand-list {{showJi ? 'open' : ''}}">
+      <view class="tag-group">
+        <view class="tag tag-ji" wx:for="{{ji}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 事项择日 -->
+  <view class="card">
+    <view class="card-header" bindtap="toggleEvents">
+      <view class="card-header-left">
+        <text class="card-title">事项择日</text>
+      </view>
+      <text class="collapse-arrow {{showEvents ? 'open' : ''}}">▼</text>
+    </view>
+    <view class="event-list {{showEvents ? 'open' : ''}}">
+      <view class="event-item" wx:for="{{events}}" wx:key="key">
+        <text class="event-name">{{item.title}}</text>
+        <text class="event-badge {{item.goodToday ? 'good' : 'bad'}}">{{item.goodToday ? '宜' : '平'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="disclaimer">仅供娱乐参考，切勿轻信，珍视现实生活</view>
+</view>

@@ -1,0 +1,64 @@
+<view class="wuxing-cycle">
+  <view class="cycle-header">
+    <text class="cycle-title">五行生克</text>
+    <view class="cycle-legend">
+      <view class="legend-item">
+        <view class="legend-line legend-sheng" />
+        <text class="legend-text">相生</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-line legend-ke" />
+        <text class="legend-text">相克</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 五行元素卡片列表 -->
+  <view class="element-list">
+    <view class="element-card {{item.highlight ? 'element-card-hl' : ''}}"
+      wx:for="{{displayItems}}" wx:key="name"
+      bindtap="onTapItem" data-index="{{index}}">
+      <view class="element-top">
+        <text class="emoji">{{item.emoji}}</text>
+        <text class="element-name">{{item.name}}</text>
+        <view class="highlight-badge" wx:if="{{item.highlight}}">日主</view>
+      </view>
+      <view class="element-rels">
+        <view class="rel-row">
+          <text class="rel-tag rel-gen">生</text>
+          <text class="rel-text">{{item.generate}}</text>
+        </view>
+        <view class="rel-row">
+          <text class="rel-tag rel-ke">克</text>
+          <text class="rel-text">{{item.overcome}}</text>
+        </view>
+        <view class="rel-row">
+          <text class="rel-tag rel-sheng">被生</text>
+          <text class="rel-text">{{item.generatedBy}}</text>
+        </view>
+        <view class="rel-row">
+          <text class="rel-tag rel-ke2">被克</text>
+          <text class="rel-text">{{item.overcomeBy}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生克总览 -->
+  <view class="overview">
+    <text class="overview-title">生克关系</text>
+    <view class="overview-grid">
+      <view class="overview-item gen" wx:for="{{overviewItems}}" wx:key="key">
+        <text class="ov-from">{{item.from}}</text>
+        <text class="ov-arrow">→</text>
+        <text class="ov-to">{{item.to}}</text>
+      </view>
+      <view class="overview-sep" />
+      <view class="overview-item ke" wx:for="{{overviewKegItems}}" wx:key="key">
+        <text class="ov-from">{{item.from}}</text>
+        <text class="ov-arrow ov-arrow-ke">→</text>
+        <text class="ov-to">{{item.to}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "bazi-card": "/components/bazi-card/bazi-card",
+    "star-card": "/components/star-card/star-card",
+    "radar-chart": "/components/radar-chart/radar-chart",
+    "wuxing-chart": "/components/wuxing-chart/wuxing-chart",
+    "share-poster": "/components/share-poster/share-poster",
+    "skeleton": "/components/skeleton/skeleton",
+    "error-state": "/components/error-state/error-state"
+  }
+}

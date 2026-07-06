@@ -1,0 +1,59 @@
+<view class="nayin-cycle">
+  <view class="cycle-header">
+    <text class="cycle-title">纳音甲子</text>
+    <view class="cycle-legend">
+      <view class="legend-item" wx:for="{{wuxingGroups}}" wx:key="wuxing">
+        <view class="legend-dot" style="background:{{item.color}}" />
+        <text class="legend-text">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="grid">
+    <!-- Column headers -->
+    <view class="grid-cell grid-header-cell" wx:for="{{columns}}" wx:key="*this" wx:for-item="gan" wx:for-index="colIdx">
+      <text class="header-gan">{{gan}}</text>
+    </view>
+
+    <!-- Data: 6 rows x 10 columns -->
+    <block wx:for="{{rows}}" wx:key="rowIndex" wx:for-item="row" wx:for-index="rowIndex">
+      <view class="grid-cell {{row[0] && row[0].wuxing ? 'cell-' + row[0].wuxing : ''}}"
+            wx:for="{{row}}" wx:key="index" wx:for-item="item" wx:for-index="cellCol"
+            bindtap="onCellTap" data-index="{{item ? item.index : -1}}"
+            style="{{item ? '' : 'opacity:0.25'}}">
+        <text class="cell-ganzhi">{{item ? item.ganzhi : ''}}</text>
+        <text class="cell-nayin" wx:if="{{item}}">{{item.nayinName}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="cycle-detail {{showDetail ? 'show' : ''}}" wx:if="{{showDetail}}">
+    <view class="detail-header">
+      <text class="detail-ganzhi">{{detail.ganzhi}}</text>
+      <view class="tag tag-{{detail.wuxing}}">{{detail.wuxing}}</view>
+      <view class="detail-close" bindtap="closeDetail">✕</view>
+    </view>
+    <view class="detail-body">
+      <view class="detail-nayin">
+        <text class="detail-nayin-name">{{detail.nayinName}}</text>
+        <text class="detail-nayin-desc">{{detail.nayinDesc}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">干支</text>
+        <text class="detail-value">{{detail.ganzhi}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">纳音</text>
+        <text class="detail-value">{{detail.nayinName}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">五行</text>
+        <text class="detail-value tag-{{detail.wuxing}}">{{detail.wuxing}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">序号</text>
+        <text class="detail-value">第 {{detail.index + 1}} 组</text>
+      </view>
+    </view>
+  </view>
+</view>

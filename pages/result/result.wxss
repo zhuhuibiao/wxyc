@@ -1,0 +1,102 @@
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  animation: cardFadeIn 0.4s ease-out both;
+}
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.2s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading state */
+.loading {
+  padding: 40rpx 0;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+  font-weight: 600;
+  font-size: var(--text-lg);
+  color: var(--text);
+}
+.card-header .icon { font-size: 36rpx; }
+.card-title { font-family: var(--font-song); }
+
+.interpretation-text {
+  font-family: var(--font-song);
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--text);
+  display: block;
+}
+
+.collapse-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+.collapse-arrow {
+  transition: transform 0.3s;
+  font-size: 24rpx;
+}
+.collapse-arrow.open { transform: rotate(180deg); }
+.collapse-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.collapse-body.open { max-height: 1200rpx; }
+
+.info-table { padding-bottom: 24rpx; }
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: var(--text-sm);
+}
+.info-label { color: var(--text-muted); flex-shrink: 0; margin-right: 16rpx; }
+.info-value { color: var(--text); font-weight: 500; text-align: right; }
+
+.poster-section { margin-bottom: 24rpx; }
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  width: 100%;
+  padding: 28rpx;
+  background: var(--card-bg);
+  border: 2px dashed var(--accent);
+  color: var(--accent-deep);
+  border-radius: var(--radius);
+  font-size: var(--text-base);
+  font-weight: 600;
+  margin-bottom: 16rpx;
+  box-sizing: border-box;
+}
+.share-btn::after { border: none; }

@@ -1,0 +1,10 @@
+/* Typography */
+:root, page {
+  --text-xs: 22rpx;
+  --text-sm: 26rpx;
+  --text-base: 28rpx;
+  --text-lg: 32rpx;
+  --text-xl: 36rpx;
+  --text-2xl: 42rpx;
+  --text-3xl: 52rpx;
+}

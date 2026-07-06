@@ -1,0 +1,149 @@
+.canggan-reveal {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.reveal-header {
+  margin-bottom: 20rpx;
+}
+
+.reveal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.reveal-desc {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.reveal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.reveal-item {
+  background: rgba(245, 240, 232, 0.5);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.reveal-item.expanded {
+  background: var(--card-bg);
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.item-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 20rpx;
+}
+
+.item-symbol {
+  font-size: 36rpx;
+  width: 56rpx;
+  text-align: center;
+}
+
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.item-tags {
+  display: flex;
+  gap: 6rpx;
+  flex-wrap: wrap;
+}
+
+.item-arrow {
+  font-size: 20rpx;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.item-arrow.open {
+  transform: rotate(180deg);
+}
+
+.item-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding: 0 20rpx;
+}
+
+.item-body.show {
+  max-height: 300rpx;
+  padding: 12rpx 20rpx 20rpx;
+}
+
+.canggan-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--accent-deep);
+  margin-bottom: 12rpx;
+}
+
+.canggan-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.canggan-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 12rpx;
+  background: var(--tag-bg);
+  border-radius: var(--radius-sm);
+}
+
+.hg-gan {
+  font-size: 24rpx;
+  font-weight: 700;
+  font-family: var(--font-song);
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
+}
+
+.hg-gan.yang {
+  background: rgba(231, 76, 60, 0.1);
+  color: var(--red);
+}
+
+.hg-gan.yin {
+  background: rgba(41, 128, 185, 0.1);
+  color: var(--water);
+}
+
+.hg-shishen {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+}
+
+.canggan-desc {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}

@@ -1,0 +1,20 @@
+<view class="skeleton-container">
+  <block wx:for="{{count}}" wx:key="*this">
+    <view class="skeleton-card">
+      <view class="skeleton-avatar" wx:if="{{avatar}}"></view>
+      <view class="skeleton-lines">
+        <view class="skeleton-line skeleton-line-title"></view>
+        <view class="skeleton-line skeleton-line-text"></view>
+        <view class="skeleton-line skeleton-line-text skeleton-line-short"></view>
+      </view>
+    </view>
+    <view class="skeleton-bars" wx:if="{{bars}}">
+      <view class="skeleton-bar" wx:for="{{5}}" wx:key="*this" wx:for-index="bi">
+        <view class="skeleton-bar-label"></view>
+        <view class="skeleton-bar-track">
+          <view class="skeleton-bar-fill" style="width: {{60 - bi * 8}}%;"></view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,40 @@
+<view class="canggan-reveal">
+  <view class="reveal-header">
+    <text class="reveal-title">地支藏干</text>
+    <text class="reveal-desc">点击地支查看藏干及十神关系</text>
+  </view>
+
+  <view class="reveal-list">
+    <view
+      class="reveal-item {{expanded[index] ? 'expanded' : ''}}"
+      wx:for="{{items}}"
+      wx:key="name"
+      bindtap="toggleItem"
+      data-index="{{index}}"
+    >
+      <view class="item-header">
+        <view class="item-symbol">{{item.emoji}}</view>
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <view class="item-tags">
+            <view class="tag tag-{{item.wuxing === '木' ? 'wood' : item.wuxing === '火' ? 'fire' : item.wuxing === '水' ? 'water' : item.wuxing === '土' ? 'earth' : 'metal'}}">{{item.wuxing}}</view>
+            <view class="tag {{item.yin_yang === '阳' ? 'tag-yang' : 'tag-yin'}}">{{item.yin_yang}}</view>
+            <view class="tag tag-time">{{item.hour}}</view>
+          </view>
+        </view>
+        <text class="item-arrow {{expanded[index] ? 'open' : ''}}">▼</text>
+      </view>
+
+      <view class="item-body {{expanded[index] ? 'show' : ''}}">
+        <view class="canggan-title">藏干</view>
+        <view class="canggan-list">
+          <view class="canggan-item" wx:for="{{item.hidden}}" wx:for-item="hg" wx:key="gan">
+            <view class="hg-gan {{hg.yin_yang === '阳' ? 'yang' : 'yin'}}">{{hg.gan}}</view>
+            <view class="hg-shishen {{hg.shiShenClass}}">{{hg.shiShen}}</view>
+          </view>
+        </view>
+        <view class="canggan-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+</view>

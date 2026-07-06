@@ -1,0 +1,1153 @@
+@import '/styles/tokens.wxss';
+
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-bottom: calc(128rpx + env(safe-area-inset-bottom));
+}
+
+/* ====== 头部 ====== */
+.page-header {
+  position: relative;
+  overflow: hidden;
+  padding: 60rpx 40rpx 32rpx;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--dark-card-bg);
+  opacity: 0.06;
+}
+
+.header-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 40rpx;
+  gap: 24rpx;
+}
+
+.header-symbol {
+  font-size: 24rpx;
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+.header-divider {
+  width: 200rpx;
+  height: 1rpx;
+  background: var(--accent);
+  opacity: 0.3;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.header-title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+  letter-spacing: 8rpx;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-top: 12rpx;
+  letter-spacing: 2rpx;
+}
+
+/* ====== 内部 Tab ====== */
+.sub-tab-bar {
+  white-space: nowrap;
+  padding: 0 20rpx;
+  margin-bottom: 24rpx;
+  border-bottom: 1rpx solid var(--divider);
+  background: var(--card-bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.sub-tab-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  padding: 20rpx 32rpx;
+  min-width: 140rpx;
+  transition: all 0.2s;
+  border-bottom: 4rpx solid transparent;
+}
+
+.sub-tab-item.active {
+  border-bottom-color: var(--accent-deep);
+}
+
+.sub-tab-icon {
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.sub-tab-text {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sub-tab-item.active .sub-tab-text {
+  color: var(--accent-deep);
+}
+
+/* ====== 通用区块 ====== */
+.tab-content {
+  padding: 0 24rpx 40rpx;
+}
+
+.section {
+  margin-bottom: 48rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.section-icon {
+  font-size: 32rpx;
+}
+
+.section-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.section-desc {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-bottom: 24rpx;
+  line-height: 1.6;
+}
+
+/* ====== 卡片网格 ====== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.info-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.info-card::before {
+  content: '';
+  position: absolute;
+  top: -40rpx;
+  right: -40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: var(--gold-overlay);
+}
+
+.card-symbol {
+  font-size: 48rpx;
+  text-align: center;
+  margin-bottom: 8rpx;
+}
+
+.card-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 12rpx;
+  font-family: var(--font-song);
+}
+
+.card-tags {
+  display: flex;
+  justify-content: center;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.card-desc {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ====== 标签 ====== */
+.tag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: var(--tag-bg);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tag-yang {
+  background: rgba(231, 76, 60, 0.1);
+  color: var(--red);
+}
+
+.tag-yin {
+  background: rgba(41, 128, 185, 0.1);
+  color: var(--water);
+}
+
+.tag-time {
+  background: var(--tag-metal-bg);
+  color: var(--metal);
+}
+
+.tag-accent {
+  background: var(--gold-overlay);
+  color: var(--accent-deep);
+}
+
+.tag-wu-xing {
+  font-weight: 600;
+}
+
+.tag-fire {
+  background: var(--tag-fire-bg);
+  color: var(--tag-fire-text);
+  border: 1rpx solid var(--tag-fire-border);
+}
+
+.tag-wood {
+  background: var(--tag-wood-bg);
+  color: var(--tag-wood-text);
+  border: 1rpx solid var(--tag-wood-border);
+}
+
+.tag-water {
+  background: var(--tag-water-bg);
+  color: var(--tag-water-text);
+  border: 1rpx solid var(--tag-water-border);
+}
+
+.tag-earth {
+  background: var(--tag-earth-bg);
+  color: var(--tag-earth-text);
+  border: 1rpx solid var(--tag-earth-border);
+}
+
+.tag-metal {
+  background: var(--tag-metal-bg);
+  color: var(--tag-metal-text);
+  border: 1rpx solid var(--tag-metal-border);
+}
+
+.tag-air {
+  background: var(--tag-water-bg);
+  color: var(--tag-water-text);
+  border: 1rpx solid var(--tag-water-border);
+}
+
+.tag-element {
+  font-weight: 600;
+  font-size: 22rpx;
+}
+
+/* ====== 六十甲子网格 ====== */
+.gaizi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12rpx;
+}
+
+.gaizi-item {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text);
+  font-family: var(--font-song);
+  padding: 16rpx 8rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+/* ====== 五行循环图 ====== */
+.cycle-diagram {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 32rpx 20rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 24rpx;
+}
+
+.cycle-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.cycle-symbol {
+  font-size: 44rpx;
+}
+
+.cycle-name {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.cycle-attrs {
+  display: flex;
+  gap: 8rpx;
+}
+
+.attr {
+  font-size: 18rpx;
+  color: var(--text-muted);
+}
+
+.cycle-arrows {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.arrow {
+  font-size: 18rpx;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ====== 详情卡片 ====== */
+.detail-card {
+  margin-bottom: 16rpx;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 1rpx solid var(--divider);
+}
+
+.detail-emoji {
+  font-size: 40rpx;
+}
+
+.detail-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+  flex: 1;
+}
+
+.detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 80rpx;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  color: var(--text);
+  flex: 1;
+}
+
+/* ====== 纳音 ====== */
+.nayin-group {
+  margin-bottom: 20rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.nayin-group-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+  flex-wrap: wrap;
+}
+
+.nayin-desc {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.nayin-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.nayin-item {
+  font-size: 24rpx;
+  font-family: var(--font-song);
+  padding: 8rpx 16rpx;
+  background: var(--tag-bg);
+  border-radius: 8rpx;
+}
+
+/* ====== 四要素 ====== */
+.element-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow);
+  border-left: 6rpx solid var(--accent);
+}
+
+.element-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.element-sign {
+  font-size: 40rpx;
+}
+
+.element-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.element-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.element-trait {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.element-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+.element-signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.element-sign-item {
+  font-size: 24rpx;
+  color: var(--text);
+  padding: 8rpx 16rpx;
+  background: var(--tag-bg);
+  border-radius: 8rpx;
+}
+
+/* ====== 星座卡 ====== */
+.zodiac-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow);
+}
+
+.zodiac-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 1rpx solid var(--divider);
+}
+
+.zodiac-symbol {
+  font-size: 48rpx;
+  line-height: 1;
+}
+
+.zodiac-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.zodiac-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.zodiac-date {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.zodiac-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.zodiac-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.zodiac-pros-cons {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.pc-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.pc-label {
+  color: var(--accent-deep);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pc-value {
+  color: var(--text);
+}
+
+/* ====== 神煞列表 ====== */
+.shensha-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.shensha-item {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.ssha-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.ssha-symbol {
+  font-size: 36rpx;
+}
+
+.ssha-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.ssha-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.ssha-meaning {
+  font-size: 24rpx;
+  color: var(--accent-deep);
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.ssha-detail {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 8rpx;
+}
+
+.ssha-example {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+  padding: 12rpx 16rpx;
+  background: var(--tag-bg);
+  border-radius: var(--radius-sm);
+  font-size: 22rpx;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.ssha-label {
+  color: var(--accent-deep);
+  white-space: nowrap;
+}
+
+.ssha-example-text {
+  color: var(--text);
+}
+
+/* ====== 地支关系 ====== */
+.relation-group {
+  margin-bottom: 24rpx;
+}
+
+.relation-group-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--accent-deep);
+  margin-bottom: 12rpx;
+  padding-left: 8rpx;
+  border-left: 4rpx solid var(--accent);
+}
+
+.relation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 16rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8rpx;
+  box-shadow: var(--shadow);
+}
+
+.relation-pair {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.relation-desc {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+/* ====== 建除十二星 ====== */
+.jcd-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+  box-shadow: var(--shadow);
+}
+
+.jcd-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.jcd-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.jcd-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+.jcd-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.jcd-action {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex: 1;
+}
+
+.jcd-badge {
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.jcd-action.yi .jcd-badge {
+  background: rgba(82, 196, 26, 0.15);
+  color: #1e8449;
+}
+
+.jcd-action.ji .jcd-badge {
+  background: rgba(220, 53, 69, 0.15);
+  color: var(--red);
+}
+
+.jcd-tags {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+/* ====== 日主旺衰 ====== */
+.ri-zhu-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow);
+}
+
+.rz-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  flex-wrap: wrap;
+}
+
+.rz-stem-badge {
+  font-size: 44rpx;
+  font-weight: 700;
+  font-family: var(--font-song);
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.rz-stem-badge.yang {
+  background: rgba(231, 76, 60, 0.12);
+  color: var(--red);
+}
+
+.rz-stem-badge.yin {
+  background: rgba(41, 128, 185, 0.12);
+  color: var(--water);
+}
+
+.rz-wuxing-badge {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.rz-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.rz-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.rz-label {
+  white-space: nowrap;
+  font-weight: 600;
+  flex-shrink: 0;
+  padding: 2rpx 8rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+}
+
+.rz-wang .rz-label {
+  background: rgba(82, 196, 26, 0.15);
+  color: #1e8449;
+}
+
+.rz-shuai .rz-label {
+  background: rgba(220, 53, 69, 0.15);
+  color: var(--red);
+}
+
+.rz-rules .rz-label {
+  background: var(--gold-overlay);
+  color: var(--accent-deep);
+}
+
+.rz-text {
+  color: var(--text);
+  flex: 1;
+}
+
+/* ====== 十神关系 ====== */
+.shishen-rel-group {
+  margin-bottom: 24rpx;
+}
+
+.rel-group-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+  padding-left: 8rpx;
+  border-left: 4rpx solid var(--accent);
+}
+
+.rel-icon {
+  font-size: 32rpx;
+}
+
+.rel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+.rel-category {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.rel-desc {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.rel-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding-left: 16rpx;
+}
+
+.rel-item {
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  padding: 16rpx 20rpx;
+  box-shadow: var(--shadow);
+}
+
+.rel-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.rel-item-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.rel-item-detail {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ====== 十神流转 ====== */
+.cycle-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.cycle-flow-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 8rpx 0;
+  border-bottom: 1rpx dashed var(--divider);
+}
+
+.cycle-flow-item:last-child {
+  border-bottom: none;
+}
+
+.cf-from, .cf-to {
+  font-size: 22rpx;
+  color: var(--text);
+  font-weight: 500;
+  flex-shrink: 0;
+  max-width: 240rpx;
+  line-height: 1.4;
+}
+
+.cf-arrow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.cf-arrow-text {
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cf-arrow-meaning {
+  font-size: 20rpx;
+  color: var(--text-muted);
+}
+
+/* ====== 大运流年 ====== */
+.dayun-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow);
+}
+
+.dy-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.dy-icon {
+  font-size: 36rpx;
+}
+
+.dy-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.dy-content {
+  font-size: 26rpx;
+  color: var(--accent-deep);
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+.dy-detail {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ====== 五行失衡 ====== */
+.wuxing-imbalance {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow);
+}
+
+.wi-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.wi-emoji {
+  font-size: 40rpx;
+}
+
+.wi-element {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.wi-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.wi-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.wi-badge {
+  font-size: 18rpx;
+  font-weight: 700;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wi-badge-lack {
+  background: rgba(220, 53, 69, 0.12);
+  color: var(--red);
+}
+
+.wi-badge-excess {
+  background: rgba(243, 156, 18, 0.12);
+  color: var(--metal);
+}
+
+.wi-text {
+  color: var(--text);
+  flex: 1;
+}
+
+/* ====== 八字入门概念 ====== */
+.gaian-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+  box-shadow: var(--shadow);
+}
+
+.gn-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.gn-icon {
+  font-size: 32rpx;
+}
+
+.gn-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.gn-meaning {
+  font-size: 24rpx;
+  color: var(--accent-deep);
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.gn-detail {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ====== 天干五合 ====== */
+.merge-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+  box-shadow: var(--shadow);
+  border-left: 4rpx solid var(--accent);
+}
+
+.merge-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.merge-icon {
+  font-size: 36rpx;
+}
+
+.merge-info {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.merge-pair {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.merge-meaning {
+  font-size: 24rpx;
+  color: var(--accent-deep);
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.merge-detail {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}

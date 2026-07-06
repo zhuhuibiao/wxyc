@@ -1,0 +1,245 @@
+<!-- 我的页面 - 卡片式布局 -->
+<view class="page">
+
+  <!-- 合盘模式：干净的选择界面 -->
+  <view wx:if="{{matchMode}}">
+    <view class="match-page">
+      <view class="match-page-header">
+        <view class="match-page-back" bindtap="exitMatchMode">‹</view>
+        <text class="match-page-title">选择两人开始合盘</text>
+        <view class="match-page-spacer" />
+      </view>
+
+      <view class="match-page-hint">已选 {{selectedIds.length}} / 2 人</view>
+
+      <!-- 档案列表 -->
+      <view class="match-profile-list">
+        <view
+          class="match-profile-item {{selectedIds.indexOf(item.id) >= 0 ? 'selected' : ''}}"
+          wx:for="{{profiles}}"
+          wx:for-item="item"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onSwitchProfile"
+        >
+          <view class="match-profile-avatar">
+            <text class="match-profile-avatar-text">{{item.gender === 'male' ? '👨' : '👩'}}</text>
+          </view>
+          <view class="match-profile-info">
+            <text class="match-profile-name">{{item.name}}</text>
+            <text class="match-profile-meta">{{item.birthYear}}.{{item.birthMonth}}.{{item.birthDay}}</text>
+          </view>
+          <view class="match-profile-select" wx:if="{{selectedIds.indexOf(item.id) >= 0}}">✓</view>
+          <view class="match-profile-select-empty" wx:else>○</view>
+        </view>
+      </view>
+
+      <!-- 添加档案 -->
+      <view class="match-add-btn" bindtap="goToInput"><text>+ 添加新档案</text></view>
+
+      <!-- 分析按钮 -->
+      <view class="match-analyze-btn" bindtap="onCalculateMatch" wx:if="{{selectedIds.length === 2 && !calculating}}">
+        <text>💫 分析缘分</text>
+      </view>
+      <view class="match-analyze-btn loading" wx:if="{{calculating}}"><text>计算中...</text></view>
+
+      <!-- 合盘结果 -->
+      <view class="match-result" wx:if="{{matchResult}}">
+        <view class="match-score-card">
+          <view class="match-avatars">
+            <view class="match-avatar-info">
+              <view class="match-avatar-circle">{{matchResult.profile1.name.charAt(0)}}</view>
+              <view class="match-avatar-name">{{matchResult.profile1.name}}</view>
+              <view class="match-avatar-meta">{{matchResult.constellation.symbol1}} {{matchResult.constellation.name1}}</view>
+            </view>
+            <view class="match-center">
+              <view class="match-heart">❤️</view>
+              <view class="match-score">{{matchResult.totalScore}}%</view>
+              <view class="match-level {{matchResult.totalScore >= 70 ? 'good' : matchResult.totalScore >= 45 ? 'neutral' : 'warn'}}">{{matchResult.level}}</view>
+            </view>
+            <view class="match-avatar-info">
+              <view class="match-avatar-circle">{{matchResult.profile2.name.charAt(0)}}</view>
+              <view class="match-avatar-name">{{matchResult.profile2.name}}</view>
+              <view class="match-avatar-meta">{{matchResult.constellation.symbol2}} {{matchResult.constellation.name2}}</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="card">
+          <view class="card-header"><text class="icon">💌</text><text class="card-title">缘分总结</text></view>
+          <view class="advice-text">{{matchResult.summary}}</view>
+        </view>
+
+        <view class="dim-card" wx:for="{{matchResult.dimensions}}" wx:for-item="dim" wx:key="key">
+          <view class="dim-header" bindtap="toggleDim" data-key="{{dim.key}}">
+            <view class="dim-left">
+              <text class="dim-icon">{{dim.icon}}</text>
+              <text class="dim-title">{{dim.title}}</text>
+            </view>
+            <view class="dim-right">
+              <text class="dim-score-text" style="color: {{dim.scoreColor}}">{{dim.score}}分</text>
+              <text class="dim-score-badge" style="background: {{dim.scoreColor}}">{{dim.scoreLabel}}</text>
+              <text class="dim-arrow {{_dimExpanded && _dimExpanded[dim.key] ? 'up' : ''}}">▼</text>
+            </view>
+          </view>
+          <view class="dim-body {{_dimExpanded && _dimExpanded[dim.key] ? 'show' : ''}}">
+            <text class="dim-conclusion">{{dim.conclusion}}</text>
+            <view class="dim-items" wx:if="{{dim.items && dim.items.length}}">
+              <view class="dim-item" wx:for="{{dim.items}}" wx:for-item="item" wx:key="label">
+                <text class="dim-item-label">{{item.label}}</text>
+                <text class="dim-item-value {{item.color}}">{{item.value}}</text>
+              </view>
+            </view>
+            <text class="dim-details">{{dim.details}}</text>
+          </view>
+        </view>
+
+        <view class="card">
+          <view class="card-header"><text class="icon">🌟</text><text class="card-title">星座配对</text></view>
+          <view class="constellation-match">
+            <text class="constellation-pair">{{matchResult.constellation.symbol1}} ❤️ {{matchResult.constellation.symbol2}}</text>
+            <text class="constellation-names">{{matchResult.constellation.name1}} × {{matchResult.constellation.name2}}</text>
+            <text class="constellation-score">配对指数：{{matchResult.constellation.starDisplay}}{{matchResult.constellation.score}}%</text>
+            <text class="constellation-comment">{{matchResult.constellation.comment}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 正常模式 -->
+  <view wx:else>
+    <!-- 顶部区域 -->
+    <view class="header" style="background: {{headerBg}}">
+      <view class="header-content">
+        <view class="header-avatar" wx:if="{{currentProfile}}">
+          <text class="avatar-text">{{currentProfile.gender === 'male' ? '👨' : '👩'}}</text>
+        </view>
+        <view class="header-info" wx:if="{{currentProfile}}">
+          <text class="header-name">{{currentProfile.name}}</text>
+          <text class="header-meta">{{currentProfile.birthYear}}年{{currentProfile.birthMonth}}月{{currentProfile.birthDay}}日</text>
+        </view>
+        <view class="header-stats" wx:if="{{currentProfile}}">
+          <view class="stat-item">
+            <text class="stat-value">{{profiles.length}}</text>
+            <text class="stat-label">档案</text>
+          </view>
+          <view class="stat-divider" />
+          <view class="stat-item">
+            <text class="stat-value">{{matchHistory.length}}</text>
+            <text class="stat-label">合盘</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Tab 切换 -->
+    <view class="tab-bar">
+      <view
+        class="tab-item {{activeTab === tab.key ? 'active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:for-item="tab"
+        wx:key="key"
+        data-key="{{tab.key}}"
+        bindtap="switchTab"
+      >
+        <text class="tab-label">{{tab.label}}</text>
+        <view class="tab-indicator" wx:if="{{activeTab === tab.key}}" />
+      </view>
+    </view>
+
+    <!-- 我的档案 -->
+    <view wx:if="{{activeTab === 'profiles'}}">
+      <view class="match-shortcut-card" wx:if="{{hasEnoughProfiles}}">
+        <view class="shortcut-content">
+          <view class="shortcut-icon">💫</view>
+          <view class="shortcut-info">
+            <text class="shortcut-title">准备就绪</text>
+            <text class="shortcut-desc">已有 {{profiles.length}} 份档案，可以开始合盘了</text>
+          </view>
+        </view>
+        <button class="shortcut-btn" bindtap="enterMatchMode">立即合盘</button>
+      </view>
+
+      <view class="empty-state" wx:if="{{profiles.length < 2}}">
+        <view class="empty-icon">📋</view>
+        <view class="empty-text">
+          <text class="empty-title">添加亲友档案</text>
+          <text class="empty-desc">至少需要 2 份档案才能进行合盘分析</text>
+        </view>
+        <button class="empty-btn" bindtap="goToInput">+ 添加档案</button>
+      </view>
+
+      <view class="profile-list" wx:if="{{profiles.length > 0}}">
+        <view
+          class="profile-item {{item.id === currentId ? 'current' : ''}}"
+          wx:for="{{profiles}}"
+          wx:for-item="item"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onSwitchProfile"
+        >
+          <view class="profile-item-left">
+            <view class="profile-item-avatar">
+              <text class="avatar-icon">{{item.gender === 'male' ? '👨' : '👩'}}</text>
+            </view>
+            <view class="profile-item-info">
+              <view class="profile-item-header">
+                <text class="profile-item-name">{{item.name}}</text>
+                <text class="cal-type" wx:if="{{item.birthType === 'lunar'}}">农</text>
+              </view>
+              <view class="profile-item-meta">
+                <text class="meta-text">{{item.birthYear}}.{{item.birthMonth}}.{{item.birthDay}}</text>
+                <text class="meta-divider" wx:if="{{item.birthHour}}">·</text>
+                <text class="meta-text" wx:if="{{item.birthHour}}">{{item.birthHour}}:{{item.birthMinute}}</text>
+                <text class="meta-divider" wx:if="{{getLocationCity(item)}}">·</text>
+                <text class="meta-text" wx:if="{{getLocationCity(item)}}">{{getLocationCity(item)}}
+                </text>
+                <text class="constellation-tag">{{getConstellation(item).symbol}} {{getConstellation(item).name}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="profile-item-right">
+            <text class="current-badge" wx:if="{{item.id === currentId}}">当前</text>
+            <text class="action-delete" catchtap="onDeleteProfile" data-id="{{item.id}}">删除</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="add-btn" bindtap="goToInput">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加亲友档案</text>
+      </view>
+    </view>
+
+    <!-- 合盘记录 -->
+    <view wx:if="{{activeTab === 'matchHistory'}}">
+      <view class="history-empty" wx:if="{{matchHistory.length === 0}}">
+        <view class="empty-icon">💫</view>
+        <view class="empty-text">
+          <text class="empty-title">暂无合盘记录</text>
+          <text class="empty-desc">完成首次合盘后，记录将在这里展示</text>
+        </view>
+      </view>
+
+      <view class="history-list" wx:else>
+        <view class="history-card" wx:for="{{matchHistory}}" wx:for-item="item" wx:key="id">
+          <view class="history-header">
+            <view class="history-avatars">
+              <view class="history-avatar">{{item.avatar1}}</view>
+              <view class="history-heart">❤️</view>
+              <view class="history-avatar">{{item.avatar2}}</view>
+            </view>
+            <view class="history-score">{{item.score}}%</view>
+          </view>
+          <view class="history-meta">
+            <text class="history-date">{{item.date}}</text>
+            <text class="history-level">{{item.level}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="disclaimer">仅供娱乐参考，切勿轻信，珍视现实生活</view>
+  </view>
+</view>

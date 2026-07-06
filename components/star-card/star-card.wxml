@@ -1,0 +1,27 @@
+<view class="card">
+  <view class="card-header">
+    <text class="icon">🌟</text>
+    <text class="card-title">星盘</text>
+  </view>
+  <view class="planet-list">
+    <view class="planet-item" wx:for="{{planets}}" wx:key="label">
+      <view class="planet-left">
+        <text class="planet-icon">{{item.icon}}</text>
+        <view class="planet-info">
+          <text class="planet-label">{{item.label}}</text>
+          <text class="planet-desc">{{item.desc}}</text>
+        </view>
+      </view>
+      <view class="planet-right">
+        <text class="planet-symbol">{{item.symbol}}</text>
+        <text class="planet-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="readings" wx:if="{{readings.length}}">
+    <view class="reading-item" wx:for="{{readings}}" wx:key="label">
+      <text class="reading-icon">{{item.icon}}</text>
+      <text class="reading-text">{{item.label}}在{{item.constellation}} — {{item.text}}</text>
+    </view>
+  </view>
+</view>

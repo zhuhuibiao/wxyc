@@ -1,0 +1,61 @@
+<view class="shishen-cycle">
+  <view class="cycle-header">
+    <text class="cycle-title">十神关系</text>
+  </view>
+
+  <!-- 十神分组卡片 -->
+  <view class="category-list">
+    <view class="category-card" wx:for="{{preparedCategories}}" wx:key="category"
+      bindtap="onTapCategory" data-index="{{index}}">
+      <view class="category-top">
+        <text class="category-icon">{{item.icon}}</text>
+        <view class="category-info">
+          <text class="category-name">{{item.category}}</text>
+          <text class="category-desc">{{item.desc}}</text>
+        </view>
+        <view class="category-badge">{{item.items.length}}个</view>
+      </view>
+      <view class="category-items">
+        <view class="god-tag" wx:for="{{item.items}}" wx:for-item="god" wx:key="name"
+          bindtap="onTapItem" data-cat-index="{{index}}" data-god-index="{{god._idx}}">
+          <text class="god-name">{{god.name}}</text>
+          <text class="god-relation">{{god.relation}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 流转关系 -->
+  <view class="cycle-flow" wx:if="{{cycleData.length > 0}}">
+    <text class="flow-title">十神流转</text>
+    <view class="flow-chain">
+      <view class="flow-step" wx:for="{{cycleData}}" wx:key="from">
+        <text class="flow-from">{{item.from}}</text>
+        <text class="flow-arrow">{{item.arrow || '→'}}</text>
+        <text class="flow-to">{{item.to}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 详情浮层 -->
+  <view class="cycle-detail {{showDetail ? 'show' : ''}}" wx:if="{{showDetail}}">
+    <view class="detail-header">
+      <text class="detail-name">{{detail.name}}</text>
+      <view class="detail-close" bindtap="closeDetail">✕</view>
+    </view>
+    <view class="detail-body">
+      <view class="detail-row" wx:if="{{detail.category}}">
+        <text class="detail-label">关系</text>
+        <text class="detail-value">{{detail.category}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{detail.relation}}">
+        <text class="detail-label">性质</text>
+        <text class="detail-value">{{detail.relation}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{detail.detail}}">
+        <text class="detail-label">含义</text>
+        <text class="detail-value">{{detail.detail}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+<view class="card">
+  <view class="card-header">
+    <text class="icon">🔥</text>
+    <text class="card-title">五行分布</text>
+  </view>
+  <view class="wuxing-row" wx:for="{{items}}" wx:key="label">
+    <text class="wuxing-label" style="color: {{item.color}}">{{item.label}}</text>
+    <view class="wuxing-bar-bg">
+      <view class="wuxing-bar-fill" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+    </view>
+    <text class="wuxing-count" style="color: {{item.color}}">{{item.count}}</text>
+  </view>
+</view>

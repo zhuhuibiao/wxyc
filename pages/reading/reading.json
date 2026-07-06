@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "skeleton": "/components/skeleton/skeleton",
+    "error-state": "/components/error-state/error-state",
+    "share-poster": "/components/share-poster/share-poster"
+  }
+}

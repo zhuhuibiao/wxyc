@@ -1,0 +1,582 @@
+<!-- 百科页：八字术语、五行、星座、神煞科普 -->
+<view class="page">
+
+  <!-- ====== 顶部装饰头 ====== -->
+  <view class="page-header">
+    <view class="header-bg">
+      <view class="header-decoration">
+        <text class="header-symbol">☰</text>
+        <text class="header-divider"></text>
+      </view>
+    </view>
+    <view class="header-content">
+      <text class="header-title">百科</text>
+      <text class="header-subtitle">八字术语 · 星座知识 · 纳音神煞</text>
+    </view>
+  </view>
+
+  <!-- ====== 内部 Tab 切换 ====== -->
+  <scroll-view class="sub-tab-bar" scroll-x>
+    <view
+      class="sub-tab-item {{tabClassList[index]}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      catchtap="switchTab"
+      data-index="{{index}}"
+    >
+      <text class="sub-tab-icon">{{item.icon}}</text>
+      <text class="sub-tab-text">{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- ====== Tab 1: 天干地支 ====== -->
+  <view class="tab-content" wx:if="{{activeTab === 0}}">
+    <!-- 天干 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">☯</text>
+        <text class="section-name">天干</text>
+      </view>
+      <view class="section-desc">天干十个，分阴阳五行，是八字排盘的基础元素</view>
+      <view class="card-grid">
+        <view class="info-card" wx:for="{{tgData}}" wx:for-item="tg" wx:key="name">
+          <view class="card-symbol">{{tg.symbol}}</view>
+          <view class="card-name">{{tg.name}}</view>
+          <view class="card-tags">
+            <view class="tag">{{tg.yin_yang}}</view>
+            <view class="tag tag-wu-xing {{tg.wu_xing === '木' ? 'tag-wood' : tg.wu_xing === '火' ? 'tag-fire' : tg.wu_xing === '水' ? 'tag-water' : tg.wu_xing === '土' ? 'tag-earth' : 'tag-metal'}}">{{tg.wu_xing}}</view>
+          </view>
+          <view class="card-desc">{{tg.nature}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 地支 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">☷</text>
+        <text class="section-name">地支</text>
+      </view>
+      <view class="section-desc">地支十二个，对应生肖与时辰，内含藏干</view>
+      <view class="card-grid">
+        <view class="info-card" wx:for="{{dzData}}" wx:for-item="dz" wx:key="name">
+          <view class="card-symbol">{{dz.name}}</view>
+          <view class="card-name">{{dz.sheng_xiao}}</view>
+          <view class="card-tags">
+            <view class="tag tag-time">{{dz.hour}}</view>
+            <view class="tag tag-wu-xing">{{dz.wu_xing}}</view>
+          </view>
+          <view class="card-desc">藏干：{{dz.cang_gan}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 六十甲子 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">📜</text>
+        <text class="section-name">六十甲子</text>
+      </view>
+      <view class="section-desc">天干地支两两组合，六十组为一循环</view>
+      <view class="gaizi-grid">
+        <view class="gaizi-item" wx:for="{{gaiziData}}" wx:for-item="gz" wx:key="*this">{{gz}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== Tab 2: 五行十神 ====== -->
+  <view class="tab-content" wx:if="{{activeTab === 1}}">
+    <!-- 五行 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">⚖️</text>
+        <text class="section-name">五行</text>
+      </view>
+      <view class="section-desc">金木水火土，相生相克，构成万物的基本属性</view>
+
+      <!-- 相生相克关系 -->
+      <view class="cycle-diagram">
+        <view class="cycle-item" wx:for="{{wxData}}" wx:for-item="wx" wx:key="name">
+          <view class="cycle-symbol" style="color: {{wx.color}}">{{wx.emoji}}</view>
+          <view class="cycle-name">{{wx.name}}</view>
+          <view class="cycle-attrs">
+            <text class="attr">{{wx.season}}</text>
+            <text class="attr">{{wx.direction}}</text>
+          </view>
+        </view>
+        <view class="cycle-arrows">
+          <text class="arrow">← 克 →</text>
+          <text class="arrow">← 生 →</text>
+        </view>
+      </view>
+
+      <!-- 五行详情卡片 -->
+      <view class="info-card detail-card" wx:for="{{wxData}}" wx:for-item="wx" wx:key="name">
+        <view class="detail-header">
+          <text class="detail-emoji">{{wx.emoji}}</text>
+          <text class="detail-name">{{wx.name}}</text>
+          <view class="tag tag-wu-xing">{{wx.name}}</view>
+        </view>
+        <view class="detail-body">
+          <view class="detail-row">
+            <text class="detail-label">属性</text>
+            <text class="detail-value">{{wx.describes}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">对应脏腑</text>
+            <text class="detail-value">{{wx.organ}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">相生</text>
+            <text class="detail-value">{{wx.generate}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">相克</text>
+            <text class="detail-value">{{wx.overcomes}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 十神 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">🔮</text>
+        <text class="section-name">十神</text>
+      </view>
+      <view class="section-desc">以日主为中心，与其他天干的关系称为十神</view>
+      <view class="info-card" wx:for="{{ssData}}" wx:for-item="ss" wx:key="name">
+        <view class="detail-header">
+          <text class="detail-name">{{ss.name}}</text>
+          <view class="tag">{{ss.nature}}</view>
+        </view>
+        <view class="detail-body">
+          <view class="detail-row">
+            <text class="detail-label">关系</text>
+            <text class="detail-value">{{ss.relation}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">含义</text>
+            <text class="detail-value">{{ss.meaning}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">举例</text>
+            <text class="detail-value" style="color: var(--accent-deep)">{{ss.example}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 纳音 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">🔔</text>
+        <text class="section-name">纳音五行</text>
+      </view>
+      <view class="section-desc">六十甲子各配一种五行意象，称为纳音</view>
+      <view class="nayin-group" wx:for="{{nayinData}}" wx:for-item="ny" wx:key="key">
+        <view class="nayin-group-header">
+          <text class="tag tag-wu-xing" style="font-size: 28rpx; padding: 6rpx 20rpx;">{{ny.key}}</text>
+          <text class="nayin-desc">{{ny.desc}}</text>
+        </view>
+        <view class="nayin-items">
+          <text class="nayin-item" wx:for="{{ny.items}}" wx:for-item="item" wx:key="*this" style="color: {{getNayinColor(ny.key)}}">
+            {{item}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== Tab 3: 星座 ====== -->
+  <view class="tab-content" wx:if="{{activeTab === 2}}">
+    <!-- 四要素 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">✦</text>
+        <text class="section-name">四要素</text>
+      </view>
+      <view class="section-desc">十二星座分为火、土、风、水四类，同类气质相近</view>
+      <view class="element-card" wx:for="{{elementData}}" wx:for-item="el" wx:key="element">
+        <view class="element-header">
+          <text class="element-sign">{{el.sign}}</text>
+          <view class="element-info">
+            <text class="element-name">{{el.element}}</text>
+            <text class="element-trait">{{el.trait}}</text>
+          </view>
+        </view>
+        <view class="element-desc">{{el.trait_desc}}</view>
+        <view class="element-signs">
+          <text class="element-sign-item" wx:for="{{el.signs}}" wx:for-item="sg" wx:key="*this">{{sg}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 十二星座 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">♈</text>
+        <text class="section-name">十二星座</text>
+      </view>
+      <view class="section-desc">按出生日期对应的太阳星座</view>
+      <view class="zodiac-card" wx:for="{{zodiacData}}" wx:for-item="z" wx:key="name">
+        <view class="zodiac-header">
+          <text class="zodiac-symbol">{{z.symbol}}</text>
+          <view class="zodiac-info">
+            <text class="zodiac-name">{{z.name}}</text>
+            <text class="zodiac-date">{{z.date_range}}</text>
+          </view>
+          <view class="tag tag-element">{{z.element}}象</view>
+        </view>
+        <view class="zodiac-body">
+          <view class="zodiac-desc">{{z.personality}}</view>
+          <view class="zodiac-pros-cons">
+            <view class="pc-item">
+              <text class="pc-label">✦ 擅长</text>
+              <text class="pc-value">{{z.pros}}</text>
+            </view>
+            <view class="pc-item">
+              <text class="pc-label">✧ 注意</text>
+              <text class="pc-value">{{z.cons}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 行星 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">🪐</text>
+        <text class="section-name">行星</text>
+      </view>
+      <view class="section-desc">占星学中五大主要行星的影响</view>
+      <view class="info-card" wx:for="{{planetData}}" wx:for-item="p" wx:key="name">
+        <view class="detail-header">
+          <text class="detail-emoji">{{p.symbol}}</text>
+          <text class="detail-name">{{p.name}}</text>
+          <view class="tag">{{p.field}}</view>
+        </view>
+        <view class="detail-body">
+          <view class="detail-row">
+            <text class="detail-label">掌管</text>
+            <text class="detail-value">{{p.meaning}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">含义</text>
+            <text class="detail-value">{{p.detail}}</text>
+          </view>
+          <view class="detail-row" wx:if="{{p.chinese_note}}">
+            <text class="detail-label">八字对应</text>
+            <text class="detail-value" style="color: var(--accent-deep); font-size: 24rpx;">{{p.chinese_note}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== Tab 4: 命理基础 ====== -->
+  <view class="tab-content" wx:if="{{activeTab === 4}}">
+    <!-- 60甲子纳音圆环 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">📜</text>
+        <text class="section-name">60甲子纳音图</text>
+      </view>
+      <view class="section-desc">六十甲子按纳音五行分布，点击节点查看详情</view>
+      <nayin-cycle items="{{nayin60Data}}" />
+    </view>
+
+    <!-- 天干地支对应关系图 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">☯</text>
+        <text class="section-name">天干地支对应图</text>
+      </view>
+      <view class="section-desc">天干地支的五行对应关系可视化</view>
+      <tg-dz-map tgData="{{tgData}}" dzData="{{dzData}}" size="500" />
+    </view>
+
+    <!-- 日主旺衰判断 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">⚖️</text>
+        <text class="section-name">日主旺衰判断</text>
+      </view>
+      <view class="section-desc">日主强弱是八字分析的第一步，决定格局走向和用神选取</view>
+      <view class="ri-zhu-card" wx:for="{{riZhuData}}" wx:for-item="rz" wx:key="stem">
+        <view class="rz-header">
+          <view class="rz-stem-badge {{rz.yin_yang === '阳' ? 'yang' : 'yin'}}">{{rz.stem}}</view>
+          <view class="rz-wuxing-badge tag-{{rz.wuxing === '木' ? 'wood' : rz.wuxing === '火' ? 'fire' : rz.wuxing === '水' ? 'water' : rz.wuxing === '土' ? 'earth' : 'metal'}}">{{rz.wuxing}} · {{rz.yin_yang}}</view>
+        </view>
+        <view class="rz-content">
+          <view class="rz-rule rz-wang">
+            <text class="rz-label">旺</text>
+            <text class="rz-text">{{rz.wang}}</text>
+          </view>
+          <view class="rz-rule rz-shuai">
+            <text class="rz-label">弱</text>
+            <text class="rz-text">{{rz.shuai}}</text>
+          </view>
+          <view class="rz-rules">
+            <text class="rz-label">判断方法</text>
+            <text class="rz-text">{{rz.rules}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 十神关系 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">🔮</text>
+        <text class="section-name">十神关系图</text>
+      </view>
+      <view class="section-desc">以日主为中心，十神关系可视化</view>
+      <shishen-cycle categories="{{shiShenRelationData}}" cycleData="{{shiShenCycleData}}" />
+    </view>
+
+    <!-- 十神关系详情 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">📋</text>
+        <text class="section-name">十神关系表</text>
+      </view>
+      <view class="section-desc">以日主为中心，与其他天干的关系称为十神，分为五类</view>
+      <view class="shishen-rel-group" wx:for="{{shiShenRelationData}}" wx:for-item="rel" wx:key="category">
+        <view class="rel-group-header">
+          <text class="rel-icon">{{rel.icon}}</text>
+          <view class="rel-info">
+            <text class="rel-category">{{rel.category}}</text>
+            <text class="rel-desc">{{rel.desc}}</text>
+          </view>
+        </view>
+        <view class="rel-items">
+          <view class="rel-item" wx:for="{{rel.items}}" wx:for-item="item" wx:key="name">
+            <view class="rel-item-header">
+              <text class="rel-item-name">{{item.name}}</text>
+              <view class="tag">{{item.relation}}</view>
+            </view>
+            <text class="rel-item-detail">{{item.detail}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 十神流转 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">🔄</text>
+        <text class="section-name">十神流转</text>
+      </view>
+      <view class="section-desc">十神之间形成完整的生克循环</view>
+      <view class="cycle-flow">
+        <view class="cycle-flow-item" wx:for="{{shiShenCycleData}}" wx:for-item="cf" wx:key="from">
+          <view class="cf-from">{{cf.from}}</view>
+          <view class="cf-arrow">
+            <text class="cf-arrow-text">{{cf.arrow}}</text>
+            <text class="cf-arrow-meaning">{{cf.meaning}}</text>
+          </view>
+          <view class="cf-to">{{cf.to}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 大运流年 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">🔄</text>
+        <text class="section-name">大运时间轴</text>
+      </view>
+      <view class="section-desc">大运流年可视化时间轴</view>
+      <dayun-timeline periods="{{daYunPeriods}}" currentAge="{{daYunCurrentAge}}" liuNianList="{{daYunLiuNianList}}" />
+    </view>
+
+    <!-- 大运流年详解 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">📊</text>
+        <text class="section-name">大运流年详解</text>
+      </view>
+      <view class="section-desc">大运看十年大方向，流年看当年具体吉凶</view>
+      <view class="dayun-card" wx:for="{{daYunData}}" wx:for-item="dy" wx:key="title">
+        <view class="dy-header">
+          <text class="dy-icon">{{dy.icon}}</text>
+          <text class="dy-title">{{dy.title}}</text>
+        </view>
+        <text class="dy-content">{{dy.content}}</text>
+        <text class="dy-detail">{{dy.detail}}</text>
+      </view>
+    </view>
+
+    <!-- 五行相生相克图 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">⚖️</text>
+        <text class="section-name">五行相生相克图</text>
+      </view>
+      <view class="section-desc">五行相生相克关系可视化，点击节点查看详情</view>
+      <wuxing-cycle items="{{wxData}}" />
+    </view>
+
+    <!-- 五行缺失/过旺 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">⚠️</text>
+        <text class="section-name">五行失衡解读</text>
+      </view>
+      <view class="section-desc">排盘结果中的五行分布显示缺失或过旺时，可参考以下解读</view>
+      <view class="wuxing-imbalance" wx:for="{{wuXingImbalanceData}}" wx:for-item="wi" wx:key="element">
+        <view class="wi-header">
+          <text class="wi-emoji">{{wi.emoji}}</text>
+          <text class="wi-element">{{wi.element}}</text>
+        </view>
+        <view class="wi-rules">
+          <view class="wi-rule lack">
+            <text class="wi-badge wi-badge-lack">缺失</text>
+            <text class="wi-text">{{wi.lack}}</text>
+          </view>
+          <view class="wi-rule excess">
+            <text class="wi-badge wi-badge-excess">过旺</text>
+            <text class="wi-text">{{wi.excess}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 八字入门概念 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">📖</text>
+        <text class="section-name">八字入门概念</text>
+      </view>
+      <view class="section-desc">排盘结果中频繁出现的术语，在这里找到答案</view>
+      <view class="gaian-card" wx:for="{{baZiGaiNianData}}" wx:for-item="gn" wx:key="name">
+        <view class="gn-header">
+          <text class="gn-icon">{{gn.icon}}</text>
+          <text class="gn-name">{{gn.name}}</text>
+        </view>
+        <text class="gn-meaning">{{gn.meaning}}</text>
+        <text class="gn-detail">{{gn.detail}}</text>
+      </view>
+    </view>
+
+    <!-- 地支藏干分解 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">🔍</text>
+        <text class="section-name">地支藏干分解</text>
+      </view>
+      <view class="section-desc">地支中隐藏的天干及其十神关系</view>
+      <canggan-reveal items="{{cangganData}}" dayMasterIdx="{{dayMasterIdx}}" />
+    </view>
+
+    <!-- 天干五合结果 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">💍</text>
+        <text class="section-name">天干五合结果</text>
+      </view>
+      <view class="section-desc">天干相合后化为什么五行，对命局意味着什么</view>
+      <view class="merge-card" wx:for="{{mergeResultData}}" wx:for-item="mr" wx:key="pair">
+        <view class="merge-header">
+          <text class="merge-icon">{{mr.icon}}</text>
+          <view class="merge-info">
+            <text class="merge-pair">{{mr.pair}}</text>
+            <view class="tag tag-accent">{{mr.result}}</view>
+          </view>
+        </view>
+        <text class="merge-meaning">{{mr.meaning}}</text>
+        <text class="merge-detail">{{mr.detail}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== Tab 4: 神煞纳音 ====== -->
+  <view class="tab-content" wx:if="{{activeTab === 3}}">
+    <!-- 神煞 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">🔮</text>
+        <text class="section-name">神煞</text>
+      </view>
+      <view class="section-desc">命理学中的特殊星曜，代表吉凶趋势</view>
+      <view class="shensha-list">
+        <view class="shensha-item" wx:for="{{sshaData}}" wx:for-item="ssha" wx:key="name">
+          <view class="ssha-header">
+            <text class="ssha-symbol">{{ssha.symbol}}</text>
+            <view class="ssha-info">
+              <text class="ssha-name">{{ssha.name}}</text>
+              <view class="tag" style="font-size: 20rpx; padding: 2rpx 12rpx;">{{ssha.type}}</view>
+            </view>
+          </view>
+          <view class="ssha-meaning">{{ssha.meaning}}</view>
+          <view class="ssha-detail">{{ssha.detail}}</view>
+          <view class="ssha-example" wx:if="{{ssha.example}}">
+            <text class="ssha-label">查法：</text>
+            <text class="ssha-example-text">{{ssha.example}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 干支关系 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">⚔️</text>
+        <text class="section-name">地支关系速查</text>
+      </view>
+
+      <view class="relation-group">
+        <view class="relation-group-title">六冲（相冲）</view>
+        <view class="relation-item" wx:for="{{chongData}}" wx:for-item="c" wx:key="pair">
+          <text class="relation-pair">{{c.pair}}</text>
+          <text class="relation-desc">{{c.desc}}</text>
+        </view>
+      </view>
+
+      <view class="relation-group">
+        <view class="relation-group-title">六合（相合）</view>
+        <view class="relation-item" wx:for="{{heData}}" wx:for-item="h" wx:key="pair">
+          <text class="relation-pair">{{h.pair}}</text>
+          <text class="relation-desc">{{h.desc}}</text>
+        </view>
+      </view>
+
+      <view class="relation-group">
+        <view class="relation-group-title">三刑 / 自刑</view>
+        <view class="relation-item" wx:for="{{xingData}}" wx:for-item="x" wx:key="name">
+          <text class="relation-pair">{{x.name}}</text>
+          <text class="relation-desc">{{x.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 建除十二星 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="section-icon">📅</text>
+        <text class="section-name">建除十二星</text>
+      </view>
+      <view class="section-desc">每日的建除属性，用于择吉</view>
+      <view class="jcd-card" wx:for="{{jcdData}}" wx:for-item="j" wx:key="name">
+        <view class="jcd-header">
+          <text class="jcd-name">{{j.name}}</text>
+          <view class="tag tag-accent">{{j.meaning}}</view>
+        </view>
+        <view class="jcd-desc">{{j.desc}}</view>
+        <view class="jcd-actions">
+          <view class="jcd-action yi">
+            <text class="jcd-badge">宜</text>
+            <text class="jcd-tags">{{j.yi.join('、')}}</text>
+          </view>
+          <view class="jcd-action ji">
+            <text class="jcd-badge">忌</text>
+            <text class="jcd-tags">{{j.ji.join('、')}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

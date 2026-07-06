@@ -1,0 +1,69 @@
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 16rpx;
+}
+
+.card-header .icon {
+  font-size: 30rpx;
+  line-height: 1;
+}
+
+.card-header .card-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.wuxing-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.wuxing-row:last-child {
+  margin-bottom: 0;
+}
+
+.wuxing-label {
+  width: 56rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+  font-family: var(--font-song);
+  flex-shrink: 0;
+}
+
+.wuxing-bar-bg {
+  flex: 1;
+  height: 24rpx;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.wuxing-bar-fill {
+  height: 100%;
+  border-radius: 12rpx;
+  transition: width 0.6s ease;
+  min-width: 2rpx;
+}
+
+.wuxing-count {
+  width: 56rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}

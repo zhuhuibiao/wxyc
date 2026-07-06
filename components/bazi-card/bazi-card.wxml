@@ -1,0 +1,23 @@
+<view class="bazi-card card">
+  <view class="card-header">
+    <text class="icon">☯️</text>
+    <text class="card-title">八字命盘</text>
+  </view>
+  <view class="bazi-table">
+    <view class="bazi-pillar" wx:for="{{pillars}}" wx:key="label">
+      <text class="pillar-label">{{item.label}}</text>
+      <text class="pillar-value">{{item.stem}}{{item.branch}}</text>
+    </view>
+  </view>
+  <view class="bazi-tags">
+    <view class="tag tag-{{dayMaster.wuxing}}">
+      <text>日主：{{dayMaster.stem}} {{dayMaster.wuxingEmoji}}</text>
+    </view>
+    <view class="tag tag-earth">
+      <text>生肖：{{animal}} {{animalEmoji}}</text>
+    </view>
+    <view class="tag tag-water" wx:if="{{naYin.length > 0}}">
+      <text>纳音：{{naYin[0]}}</text>
+    </view>
+  </view>
+</view>

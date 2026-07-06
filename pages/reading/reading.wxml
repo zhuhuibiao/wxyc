@@ -1,0 +1,315 @@
+<view class="page">
+
+  <!-- 无档案提示 -->
+  <view class="empty-state" wx:if="{{!hasProfile && !loading && !loadError}}">
+    <text class="empty-icon">📖</text>
+    <text class="empty-text">请先在"排盘"中录入生辰信息</text>
+    <button class="cta-btn" bindtap="goToProfile">去录入信息</button>
+  </view>
+
+  <!-- 加载失败 -->
+  <error-state wx:if="{{loadError}}" message="命盘解读加载失败，请稍后重试" bindretry="loadReading" />
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <skeleton count="4" avatar="{{true}}" bars="{{true}}" />
+    <text class="loading-text">命盘解读加载中...</text>
+  </view>
+
+  <!-- 未解锁提示 -->
+  <view class="lock-screen" wx:if="{{hasProfile && !unlocked && !loading}}">
+
+    <!-- 解锁中状态 -->
+    <view class="lock-card unlocking-card" wx:if="{{unlocking}}">
+      <view class="unlock-spinner"></view>
+      <view class="unlock-title">正在解锁中...</view>
+      <view class="unlock-desc">请稍候，正在验证分享状态</view>
+    </view>
+
+    <!-- 锁屏内容 -->
+    <view class="lock-card" wx:if="{{!unlocking}}">
+      <view class="lock-icon">🔒</view>
+      <view class="lock-title">深度解读需要解锁</view>
+      <view class="lock-desc">
+        深度解读基于你的八字命盘与星座信息，为你提供人格、事业、健康、运势、幸运指南等全方位解读。
+      </view>
+      <view class="lock-features">
+        <view class="lock-feature">✦ 人格深度分析</view>
+        <view class="lock-feature">✦ 五行星星座解读</view>
+        <view class="lock-feature">✦ 事业财运指引</view>
+        <view class="lock-feature">✦ 健康五行调理</view>
+        <view class="lock-feature">✦ 当月运势预测</view>
+        <view class="lock-feature">✦ 幸运色·数字·宝石</view>
+      </view>
+      <view class="lock-rule">
+        <text class="lock-rule-icon">🎁</text>
+        <text class="lock-rule-text">分享本页面给一位朋友即可解锁查看完整解读</text>
+      </view>
+      <button class="share-btn unlock-btn" open-type="share">
+        💬 分享给好友，解锁解读
+      </button>
+      <view class="lock-hint">分享后自动解锁，解锁后永久有效</view>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:if="{{hasProfile && unlocked}}">
+
+    <!-- 头部概况 -->
+    <view class="reading-header">
+      <view class="header-badge">
+        <text class="header-stem">{{dayMasterStem}}</text>
+        <text class="header-wuxing">{{dayMasterWuxing}}</text>
+      </view>
+      <view class="header-info">
+        <text class="header-name">{{profileName}}的命盘解读</text>
+        <view class="header-tags">
+          <text class="header-tag" wx:for="{{summary.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Tab 导航 -->
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === index ? 'active' : ''}}"
+        wx:for="{{tabs}}" wx:key="*this"
+        data-index="{{index}}" bindtap="switchTab">
+        <text>{{item}}</text>
+        <view class="tab-indicator" wx:if="{{activeTab === index}}"></view>
+      </view>
+    </view>
+
+    <!-- Tab: 人格解读 -->
+    <view class="tab-content" wx:if="{{activeTab === 0 && dayMasterReading}}">
+      <view class="card personality-section">
+        <view class="section-icon">{{dayMasterReading.emoji}} {{dayMasterReading.title}}</view>
+        <view class="section-body">
+          <text class="section-text">{{dayMasterReading.personality}}</text>
+        </view>
+      </view>
+
+      <!-- 优缺点对比 -->
+      <view class="card compare-card">
+        <view class="compare-col pro">
+          <text class="compare-title">✅ 优势</text>
+          <text class="compare-text">{{dayMasterReading.strength}}</text>
+        </view>
+        <view class="compare-divider"></view>
+        <view class="compare-col con">
+          <text class="compare-title">⚠️ 需要注意</text>
+          <text class="compare-text">{{dayMasterReading.weakness}}</text>
+        </view>
+      </view>
+
+      <!-- 感情与人际 -->
+      <view class="card">
+        <view class="section-title">💕 感情与人际</view>
+        <text class="section-text">{{dayMasterReading.relationship}}</text>
+      </view>
+
+      <!-- 成长课题 -->
+      <view class="card">
+        <view class="section-title">🌱 成长课题</view>
+        <text class="section-text">{{dayMasterReading.growth}}</text>
+      </view>
+
+      <!-- 箴言 -->
+      <view class="quote-card">
+        <view class="quote-header">
+          <view class="quote-line"></view>
+          <text class="quote-label">箴言</text>
+          <view class="quote-line"></view>
+        </view>
+        <view class="quote-body">
+          <text class="quote-mark left">「</text>
+          <text class="quote-text">{{dayMasterReading.advice}}</text>
+          <text class="quote-mark right">」</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Tab: 行星解读 -->
+    <view class="tab-content" wx:if="{{activeTab === 1}}">
+      <view class="card">
+        <view class="section-title">🪐 行星落入星座</view>
+        <text class="section-desc">每颗行星代表人生不同维度，它落入的星座决定了你的行为模式。</text>
+      </view>
+      <view class="card planet-card" wx:for="{{planetReadings}}" wx:key="label">
+        <view class="planet-header">
+          <view class="planet-left">
+            <text class="planet-icon">{{item.icon}}</text>
+            <view class="planet-info">
+              <text class="planet-label">{{item.label}}</text>
+              <text class="planet-desc">{{item.desc}}</text>
+            </view>
+          </view>
+          <view class="planet-right">
+            <text class="planet-symbol">{{item.symbol}}</text>
+            <text class="planet-name">{{item.name}}</text>
+          </view>
+        </view>
+        <view class="planet-body">
+          <text class="planet-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Tab: 事业财运 -->
+    <view class="tab-content" wx:if="{{activeTab === 2}}">
+      <view class="card">
+        <view class="section-title">💼 事业方向</view>
+        <text class="section-text">{{careerReading}}</text>
+      </view>
+
+      <!-- 五行格局 -->
+      <view class="card">
+        <view class="section-title">⚖️ 五行格局分析</view>
+        <text class="section-desc">{{wuxing.description}}</text>
+        <view class="wuxing-bars" wx:if="{{wuxing.items}}">
+          <view class="wuxing-row" wx:for="{{wuxing.items}}" wx:key="element">
+            <text class="wuxing-lbl">{{item.element}}</text>
+            <view class="wuxing-track">
+              <view class="wuxing-fill" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+            </view>
+            <text class="wuxing-pct">{{item.percent}}%</text>
+          </view>
+        </view>
+        <view class="wuxing-status">
+          <text class="status-tag" wx:if="{{wuxing.dominant}}">旺：{{wuxing.dominant}}</text>
+          <text class="status-tag weak" wx:if="{{wuxing.weak}}">弱：{{wuxing.weak}}</text>
+          <text class="status-tag miss" wx:if="{{wuxing.missing.length}}">缺：{{wuxing.missing.join('·')}}</text>
+        </view>
+        <text class="section-advice">💡 {{wuxing.advice}}</text>
+      </view>
+    </view>
+
+    <!-- Tab: 健康指引 -->
+    <view class="tab-content" wx:if="{{activeTab === 3 && healthReading}}">
+      <view class="card">
+        <view class="section-icon">{{dayMasterReading.emoji}} {{dayMasterReading.title}}体质</view>
+        <text class="section-text">{{healthReading}}</text>
+      </view>
+
+      <view class="card">
+        <view class="section-title">🍽️ 饮食建议</view>
+        <view class="diet-exercise-section">
+          <view class="de-block">
+            <text class="de-label">推荐食物</text>
+            <text class="de-text">{{dietGuide.foods}}</text>
+          </view>
+          <view class="de-block">
+            <text class="de-label">需要避免</text>
+            <text class="de-text">{{dietGuide.avoid}}</text>
+          </view>
+          <view class="de-block">
+            <text class="de-label">饮食习惯</text>
+            <text class="de-text">{{dietGuide.habits}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">🧘 运动建议</view>
+        <view class="diet-exercise-section">
+          <view class="de-block">
+            <text class="de-label">推荐运动</text>
+            <text class="de-text">{{exerciseGuide.type}}</text>
+          </view>
+          <view class="de-block">
+            <text class="de-label">运动频率</text>
+            <text class="de-text">{{exerciseGuide.frequency}}</text>
+          </view>
+          <view class="de-block">
+            <text class="de-label">注意事项</text>
+            <text class="de-text">{{exerciseGuide.avoid}}</text>
+          </view>
+          <view class="de-block">
+            <text class="de-label">小贴士</text>
+            <text class="de-text">{{exerciseGuide.tips}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Tab: 当月运势 -->
+    <view class="tab-content" wx:if="{{activeTab === 4 && monthlyFortune}}">
+      <view class="month-card">
+        <view class="month-header">
+          <text class="month-name">{{monthlyFortune.monthName}}（{{monthlyFortune.branch}}）</text>
+          <text class="month-desc">{{monthlyFortune.monthDesc}}</text>
+        </view>
+        <view class="month-luck">
+          <text class="luck-label">当月运势</text>
+          <text class="luck-stars">{{monthlyFortune.luck}}</text>
+        </view>
+        <view class="month-title">{{monthlyFortune.title}}</view>
+        <text class="month-detail">{{monthlyFortune.detail}}</text>
+        <view class="month-focus">
+          <text class="focus-label">🎯 重点关注</text>
+          <text class="focus-text">{{monthlyFortune.focus}}</text>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">📅 日主季运解读</view>
+        <text class="section-text">以上运势基于你的日主（{{dayMasterStem}}{{dayMasterWuxing}}）结合当前月份生成。每月的运势会随着季节变化而调整，本指引每月更新，建议定期查看。</text>
+      </view>
+    </view>
+
+    <!-- Tab: 幸运指南 -->
+    <view class="tab-content" wx:if="{{activeTab === 5 && luckyGuide}}">
+      <view class="card">
+        <view class="section-title">🎨 幸运色</view>
+        <view class="color-group">
+          <view class="color-item" wx:for="{{luckyColors}}" wx:key="name">
+            <view class="color-dot"
+              style="background: {{item.hex}}; border-color: var(--accent);">
+            </view>
+            <text class="color-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">🔢 幸运数字</view>
+        <view class="num-group">
+          <text class="num-badge" wx:for="{{luckyGuide.numbers}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">🧭 幸运方向</view>
+        <view class="dir-group">
+          <text class="dir-badge" wx:for="{{luckyGuide.directions}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">💎 幸运宝石</view>
+        <view class="gem-group">
+          <text class="gem-badge" wx:for="{{luckyGuide.gem}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="quote-card">
+        <text class="quote-text">{{luckyGuide.advice}}</text>
+      </view>
+    </view>
+
+  </block>
+
+  <view class="share-section" wx:if="{{hasProfile && unlocked}}">
+    <view class="share-btns">
+      <button class="share-btn" open-type="share">
+        💬 分享给好友
+      </button>
+      <button class="share-btn" bindtap="onGeneratePoster">
+        🎨 生成命盘海报
+      </button>
+    </view>
+  </view>
+
+  <share-poster class="poster-component" wx:if="{{hasProfile && unlocked}}" profileData="{{posterData}}" type="bazi" />
+
+  <view class="disclaimer">仅供娱乐参考，切勿轻信，珍视现实生活</view>
+</view>

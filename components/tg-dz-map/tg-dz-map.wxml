@@ -1,0 +1,68 @@
+<view class="tg-dz-map">
+  <view class="map-header">
+    <text class="map-title">天干地支对应</text>
+  </view>
+
+  <!-- 五行分组卡片 -->
+  <view class="wuxing-groups">
+    <view class="wuxing-group" wx:for="{{wuxingGroups}}" wx:key="name" wx:for-index="groupIdx">
+      <view class="group-header" style="border-left-color: {{item.color}};">
+        <text class="group-name" style="color: {{item.color}};">{{item.name}}</text>
+        <view class="group-divider" />
+      </view>
+      <view class="group-body">
+        <view class="group-row">
+          <text class="row-label">天干</text>
+          <view class="row-items">
+            <view class="item tag" wx:for="{{item.stems}}" wx:for-item="s" wx:key="name"
+              bindtap="onTapItem" data-type="tg" data-group-index="{{groupIdx}}" data-item-index="{{s._idx}}">
+              <text class="item-char">{{s.name}}</text>
+              <text class="item-tag">{{s.yin_yang}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="group-row">
+          <text class="row-label">地支</text>
+          <view class="row-items">
+            <view class="item tag" wx:for="{{item.branches}}" wx:for-item="b" wx:key="name"
+              bindtap="onTapItem" data-type="dz" data-group-index="{{groupIdx}}" data-item-index="{{b._idx}}">
+              <text class="item-char">{{b.name}}</text>
+              <text class="item-zodiac">{{b.sheng_xiao}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 详情面板 -->
+  <view class="map-detail {{showDetail ? 'show' : ''}}" wx:if="{{showDetail}}">
+    <view class="detail-header">
+      <text class="detail-name">{{detail.name}}</text>
+      <view class="tag {{detail.yin_yang === '阳' ? 'tag-yang' : 'tag-yin'}}">{{detail.yin_yang}}</view>
+      <view class="detail-close" bindtap="closeDetail">✕</view>
+    </view>
+    <view class="detail-body">
+      <view class="detail-row" wx:if="{{detail.wuxing}}">
+        <text class="detail-label">五行</text>
+        <text class="detail-value tag-{{detail.wuxing}}">{{detail.wuxing}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{detail.sheng_xiao}}">
+        <text class="detail-label">生肖</text>
+        <text class="detail-value">{{detail.sheng_xiao}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{detail.hour}}">
+        <text class="detail-label">时辰</text>
+        <text class="detail-value">{{detail.hour}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{detail.cang_gan}}">
+        <text class="detail-label">藏干</text>
+        <text class="detail-value">{{detail.cang_gan}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{detail.nature}}">
+        <text class="detail-label">意象</text>
+        <text class="detail-value">{{detail.nature}}</text>
+      </view>
+    </view>
+  </view>
+</view>

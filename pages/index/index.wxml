@@ -1,0 +1,78 @@
+<!-- 首页 -->
+<view class="page">
+
+  <!-- 每日卡片 -->
+  <view class="daily-card" bindtap="goToAlmanac">
+
+    <!-- 日期区域：公历大字 + 农历 -->
+    <view class="date-section">
+      <view class="date-western">
+        <view class="date-month-row">
+          <text class="date-month">{{dailyMonth}}</text>
+          <text class="date-year">{{dailyYear}}</text>
+        </view>
+        <view class="date-day-row">
+          <text class="date-day">{{dailyDay}}</text>
+          <text class="date-weekday">{{dailyWeekday}}</text>
+        </view>
+      </view>
+      <view class="date-eastern">
+        <text class="lunar-year" wx:if="{{dailyLunarYear}}">{{dailyLunarYear}}</text>
+        <text class="lunar-month-day" wx:if="{{dailyLunarMonthDay}}">{{dailyLunarMonthDay}}</text>
+      </view>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="card-divider" />
+
+    <!-- 黄历区域 -->
+    <view class="almanac-section">
+      <view class="almanac-top">
+        <view class="daily-jianchu">{{dailyJianchu}}日</view>
+        <view class="daily-conflict" wx:if="{{dailyConflict}}">{{dailyConflict}}</view>
+      </view>
+      <view class="daily-advice">
+        <view class="advice-yi">
+          <text class="advice-tag yi">宜</text>
+          <text class="advice-text">{{dailyYi}}</text>
+        </view>
+        <view class="advice-ji">
+          <text class="advice-tag ji">忌</text>
+          <text class="advice-text">{{dailyJi}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开始排盘按钮 -->
+  <button class="cta-btn" bindtap="goToInput">
+    🎯 开始排盘
+  </button>
+
+  <!-- 功能工具网格 -->
+  <view class="tool-grid">
+    <view class="tool-item" bindtap="goToDailyFortune">
+      <view class="tool-icon">🌟</view>
+      <view class="tool-name">星座分析</view>
+      <view class="tool-desc">日运·月运·年运</view>
+    </view>
+    <view class="tool-item" bindtap="goToReading">
+      <view class="tool-icon">📊</view>
+      <view class="tool-name">深度解读</view>
+      <view class="tool-desc">人格·事业·健康·运势</view>
+    </view>
+    <view class="tool-item" bindtap="goToMatch">
+      <view class="tool-icon">🧑‍🤝‍🧑</view>
+      <view class="tool-name">缘分合盘</view>
+      <view class="tool-desc">双人八字配对</view>
+    </view>
+    <view class="tool-item" bindtap="goToAlmanac">
+      <view class="tool-icon">📅</view>
+      <view class="tool-name">黄历宜忌</view>
+      <view class="tool-desc">每日吉日查询</view>
+    </view>
+  </view>
+
+  <!-- 底部常驻免责声明 -->
+  <view class="disclaimer">仅供娱乐参考，切勿轻信，珍视现实生活</view>
+</view>

@@ -1,0 +1,271 @@
+.dayun-timeline {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.timeline-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+.timeline-age {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.age-label {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.age-value {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+/* ====== 时间轴 ====== */
+.timeline-scroll {
+  width: 100%;
+}
+
+.timeline-track {
+  position: relative;
+  padding: 20rpx 0 40rpx;
+  min-width: 600rpx;
+}
+
+.age-markers {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.age-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.age-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--divider);
+  transition: all 0.2s;
+}
+
+.age-dot.active {
+  background: var(--accent);
+  box-shadow: 0 0 12rpx rgba(201, 169, 110, 0.4);
+}
+
+.age-dot.highlight {
+  background: var(--red);
+  width: 20rpx;
+  height: 20rpx;
+}
+
+.age-text {
+  font-size: 18rpx;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.period-segments {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16rpx;
+  gap: 8rpx;
+}
+
+.period-segment {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  padding: 12rpx 4rpx;
+  border-radius: 12rpx;
+  transition: all 0.2s;
+}
+
+.period-segment.active {
+  background: rgba(201, 169, 110, 0.1);
+}
+
+.period-stem, .period-branch {
+  font-size: 28rpx;
+  font-weight: 700;
+  font-family: var(--font-song);
+  padding: 4rpx 8rpx;
+  border-radius: 8rpx;
+}
+
+.period-stem {
+  background: rgba(41, 128, 185, 0.1);
+  color: var(--water);
+}
+
+.period-branch {
+  background: rgba(39, 174, 96, 0.1);
+  color: var(--wood);
+}
+
+.period-age {
+  font-size: 18rpx;
+  color: var(--text-muted);
+}
+
+/* ====== 流年 ====== */
+.liu-nian-section {
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--divider);
+}
+
+.section-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--accent-deep);
+  margin-bottom: 12rpx;
+}
+
+.liu-nian-scroll {
+  width: 100%;
+}
+
+.liu-nian-track {
+  display: flex;
+  gap: 12rpx;
+  padding-bottom: 8rpx;
+}
+
+.liu-nian-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  padding: 12rpx 16rpx;
+  background: var(--tag-bg);
+  border-radius: var(--radius-sm);
+  min-width: 100rpx;
+}
+
+.liu-nian-item.current {
+  background: rgba(201, 169, 110, 0.15);
+  border: 1rpx solid rgba(201, 169, 110, 0.3);
+}
+
+.ln-year {
+  font-size: 20rpx;
+  color: var(--text-muted);
+}
+
+.ln-ganzhi {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text);
+  font-family: var(--font-song);
+}
+
+/* ====== 详情浮层 ====== */
+.period-detail {
+  margin-top: 20rpx;
+  background: rgba(201, 169, 110, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 20rpx;
+  transform: translateY(-10rpx);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.period-detail.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 1rpx solid var(--divider);
+}
+
+.detail-stem, .detail-branch {
+  font-size: 36rpx;
+  font-weight: 700;
+  font-family: var(--font-song);
+}
+
+.detail-stem {
+  color: var(--water);
+}
+
+.detail-branch {
+  color: var(--wood);
+}
+
+.detail-close {
+  margin-left: auto;
+  font-size: 28rpx;
+  color: var(--text-muted);
+  padding: 8rpx;
+}
+
+.detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 70rpx;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  color: var(--text);
+  flex: 1;
+}
+
+.wuxing-tag {
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.wuxing-tag[data-wuxing="金"] { background: var(--tag-metal-bg); color: var(--tag-metal-text); }
+.wuxing-tag[data-wuxing="木"] { background: var(--tag-wood-bg); color: var(--tag-wood-text); }
+.wuxing-tag[data-wuxing="水"] { background: var(--tag-water-bg); color: var(--tag-water-text); }
+.wuxing-tag[data-wuxing="火"] { background: var(--tag-fire-bg); color: var(--tag-fire-text); }
+.wuxing-tag[data-wuxing="土"] { background: var(--tag-earth-bg); color: var(--tag-earth-text); }

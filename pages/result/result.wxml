@@ -1,0 +1,66 @@
+<view class="page">
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <skeleton count="3" avatar="{{true}}" bars="{{true}}" />
+  </view>
+
+  <!-- 加载失败 -->
+  <error-state wx:if="{{loadError}}" message="命盘加载失败，请稍后重试" bindretry="loadResult" />
+
+  <!-- 八字命盘卡片 -->
+  <bazi-card
+    wx:if="{{!loading && !loadError}}"
+    pillars="{{baziPillars}}"
+    dayMaster="{{dayMaster}}"
+    animal="{{animal}}"
+    naYin="{{naYin}}"
+  />
+
+  <!-- 五行分布 -->
+  <block wx:if="{{!loading && !loadError}}">
+    <wuxing-chart items="{{wuxingItems}}" />
+
+    <!-- 星座星盘 -->
+    <star-card planets="{{planetsList}}" />
+
+    <!-- 人格雷达图 -->
+    <radar-chart wx:if="{{radarItems.length}}" items="{{radarItems}}" />
+
+    <!-- 日主解读 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="icon">💬</text>
+        <text class="card-title">日主解读</text>
+      </view>
+      <text class="interpretation-text">{{interpretation}}</text>
+    </view>
+
+    <!-- 折叠详情 -->
+    <view class="card">
+      <view class="collapse-header" bindtap="toggleDetail">
+        <text>📋 查看详细命盘</text>
+        <text class="collapse-arrow {{detailOpen ? 'open' : ''}}">▼</text>
+      </view>
+      <view class="collapse-body {{detailOpen ? 'open' : ''}}">
+        <view class="info-table">
+          <view class="info-row" wx:for="{{detailItems}}" wx:key="label">
+            <text class="info-label">{{item.label}}</text>
+            <text class="info-value">{{item.value}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 生成海报按钮 -->
+    <view class="poster-section">
+      <button class="share-btn" bindtap="onGeneratePoster">
+        🖼️ 生成古风命盘海报
+      </button>
+    </view>
+
+    <share-poster class="poster-component" profileData="{{profileData}}" type="bazi" />
+  </block>
+
+  <view class="disclaimer">仅供娱乐参考，切勿轻信，珍视现实生活</view>
+</view>
